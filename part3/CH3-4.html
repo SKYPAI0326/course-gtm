@@ -18,16 +18,16 @@
 <link rel="canonical" href="https://skypai0326.github.io/course-gtm/part3/CH3-4.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#5a7a5a;--radius:4px;--content-w:780px}
+:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a1:#147685;--radius:4px;--content-w:780px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-a1);border:1px solid rgba(90,122,90,.3);background:rgba(90,122,90,.07);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-a1);border:1px solid rgba(20,118,133,.3);background:rgba(20,118,133,.07);padding:3px 12px;border-radius:99px;font-weight:500}
 .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
 .progress-fill{height:100%;background:var(--c-text);width:0%;transition:width .1s;opacity:.75}
 .lesson-hero{max-width:var(--content-w);margin:0 auto;padding:72px 48px 56px}
@@ -58,9 +58,9 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 
 .callout-icon{font-size:1.05rem;flex-shrink:0;margin-top:2px}
 .callout-body{font-size:.9rem;line-height:1.8}
-.inline-code{font-family:'Courier New',monospace;font-size:.85em;background:rgba(90,122,90,.1);padding:1px 6px;border-radius:3px}
-.code-block{background:#2c2b28;color:#f5f3ee;border-radius:var(--radius);padding:18px 20px;font-family:'Courier New',monospace;font-size:.8rem;line-height:1.7;margin:20px 0;overflow-x:auto;white-space:pre}
-.code-block .k{color:#c9963a}.code-block .s{color:#a8c090}.code-block .c{color:#7a766d;font-style:italic}.code-block .f{color:#8dc0d8}
+.inline-code{font-family:'Courier New',monospace;font-size:.85em;background:rgba(20,118,133,.1);padding:1px 6px;border-radius:3px}
+.code-block{background:#344552;color:#f7fafc;border-radius:var(--radius);padding:18px 20px;font-family:'Courier New',monospace;font-size:.8rem;line-height:1.7;margin:20px 0;overflow-x:auto;white-space:pre}
+.code-block .k{color:#147685}.code-block .s{color:#a8c090}.code-block .c{color:#586c80;font-style:italic}.code-block .f{color:#8dc0d8}
 .step-list{counter-reset:step;margin:24px 0;padding:0;list-style:none}
 .step-list li{counter-increment:step;position:relative;padding-left:44px;margin-bottom:18px;font-size:.9rem;line-height:1.8}
 .step-list li::before{content:counter(step);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--c-a1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
@@ -81,15 +81,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#147685;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#147685;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#0f5f6c}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -120,7 +120,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <div class="hero-divider-v"></div>
     <span class="hero-num">3.4</span>
   </div>
-  <h1 class="lesson-title">dataLayer.push：讓 GTM 接得住<em style="color:#5a7a5a;font-style:normal">任何</em>前端事件</h1>
+  <h1 class="lesson-title">dataLayer.push：讓 GTM 接得住<em style="color:#147685;font-style:normal">任何</em>前端事件</h1>
   <p class="lesson-tagline">React / Vue 的 SPA、AJAX 送表單、Shopify 動態結帳，這些場景 GTM 內建觸發條件都抓不到。解法是讓前端「主動通知」GTM。這一節我們把 dataLayer 從黑盒打開。</p>
   <div class="outcomes">
     <div class="outcomes-label">學完這節，你會</div>
