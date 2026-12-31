@@ -596,8 +596,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div>理解 Pixel 與 CAPI 的分工，以及為什麼要兩者並行</div>
 <div class="outcome-item"><div class="outcome-dot"></div>掌握 event_id 去重（dedup）的關鍵設計</div>
 <div class="outcome-item"><div class="outcome-dot"></div>了解三種 CAPI 實作路徑：Zapier / 伺服器端 GTM / 直接串 API</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>為什麼<em>Pixel 不夠用了</em></h2><p data-kind="範例">Pixel（瀏覽器端）<br/>·  依賴瀏覽器 cookie / JS<br/>·  會被 iOS ATT 限制<br/>·  AdBlock 擋得掉<br/>·  Safari ITP 7 天清 cookie<br/>·  命中率約 <strong>50-70%</strong></p><p data-kind="範例">CAPI（伺服器端）<br/>·  從你的 server 直送 Meta<br/>·  不受瀏覽器限制<br/>·  AdBlock 擋不到<br/>·  訂單資料可補首購金額<br/>·  命中率約 <strong>95-99%</strong></p><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>最佳實踐是兩者並行</strong>（Meta 官方建議），用 event_id 去重。Pixel 抓到的直接用；Pixel 漏掉的，CAPI 會補上。Meta 事件管理工具會顯示「Event Match Quality」分數，目標 &gt; 7.0。
-      </p></section></section><p data-kind="眉標">(02)</p><h2>Dedup 的<em>靈魂</em>：event_id</h2><p>若同一筆 purchase，Pixel 跟 CAPI 各自送給 Meta，會被算成兩筆轉換 —— ROAS 立刻假。<strong>解法：兩邊都帶同一個 event_id</strong>，Meta 看到重複就只算一次。</p><pre data-kind="複製">// 1. 結帳完成頁，前端產生唯一 ID（通常就是訂單編號）
+</div></figure><p data-kind="眉標">(01)</p><h2>為什麼<em>Pixel 不夠用了</em></h2><p data-kind="範例">Pixel（瀏覽器端）<br/>·  依賴瀏覽器 cookie / JS<br/>·  會被 iOS ATT 限制<br/>·  AdBlock 擋得掉<br/>·  Safari ITP 7 天清 cookie<br/>·  命中率約 <strong>50-70%</strong></p><p data-kind="範例">CAPI（伺服器端）<br/>·  從你的 server 直送 Meta<br/>·  不受瀏覽器限制<br/>·  AdBlock 擋不到<br/>·  訂單資料可補首購金額<br/>·  命中率約 <strong>95-99%</strong></p><section data-kind="重點"><p>◆
+
+<strong>最佳實踐是兩者並行</strong>（Meta 官方建議），用 event_id 去重。Pixel 抓到的直接用；Pixel 漏掉的，CAPI 會補上。Meta 事件管理工具會顯示「Event Match Quality」分數，目標 &gt; 7.0。
+      
+</p></section><p data-kind="眉標">(02)</p><h2>Dedup 的<em>靈魂</em>：event_id</h2><p>若同一筆 purchase，Pixel 跟 CAPI 各自送給 Meta，會被算成兩筆轉換 —— ROAS 立刻假。<strong>解法：兩邊都帶同一個 event_id</strong>，Meta 看到重複就只算一次。</p><pre data-kind="複製">// 1. 結帳完成頁，前端產生唯一 ID（通常就是訂單編號）
 const eventId = 'TX20260418001';
 
 // 2. Pixel 帶 eventID
@@ -612,14 +615,18 @@ dataLayer.push({
   value: 2990,
   currency: 'TWD',
   user_data: { em: 'hashed_email', ph: 'hashed_phone' }
-});</pre><p data-kind="眉標">(03)</p><h2>三條<em>實作路徑</em></h2><section data-kind="步驟" data-label="1"><h3>入門：Zapier / Make 中轉</h3><p> — 適合無工程師的電商。WooCommerce 下單 → Webhook → Make → Meta Conversions API。優點免寫 code；缺點每月事件量有上限、延遲 30 秒+</p><li><strong>進階：伺服器端 GTM（sGTM）</strong> — Google Cloud Run 跑一個 GTM 容器，所有事件先進 sGTM 再分流出去。優點低延遲、完全控制；缺點要會 GCP、每月雲端成本約 $15-40 USD</li><li><strong>專業：直接串 CAPI</strong> — 後端工程師在訂單成立那一刻直接 POST 到 graph.facebook.com/v18.0/{pixel_id}/events。最穩、最快，但需要工程資源</li></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>
+});</pre><p data-kind="眉標">(03)</p><h2>三條<em>實作路徑</em></h2><section data-kind="步驟" data-label="1"><h3>入門：Zapier / Make 中轉</h3><p> — 適合無工程師的電商。WooCommerce 下單 → Webhook → Make → Meta Conversions API。優點免寫 code；缺點每月事件量有上限、延遲 30 秒+</p><li><strong>進階：伺服器端 GTM（sGTM）</strong> — Google Cloud Run 跑一個 GTM 容器，所有事件先進 sGTM 再分流出去。優點低延遲、完全控制；缺點要會 GCP、每月雲端成本約 $15-40 USD</li><li><strong>專業：直接串 CAPI</strong> — 後端工程師在訂單成立那一刻直接 POST 到 graph.facebook.com/v18.0/{pixel_id}/events。最穩、最快，但需要工程資源</li></section><section data-kind="重點"><p>💡
+
         本課程後續演練採用「<strong>Pixel + Zapier Webhook</strong>」組合 —— 這是 90% 中小電商的可行解。sGTM 屬於進階選修，有興趣可到 Simo Ahava blog 找教學。
-      </p></section></section><p data-kind="眉標">(04)</p><h2>用戶資訊（user_data）<em>一定要 hash</em></h2><p>CAPI 要求你上傳 email / 電話 / 姓名等識別資訊，但<strong>必須先 SHA-256 雜湊</strong>。這不是為了資安，是 Meta 會用 hash 去跟他們資料庫比對，找出「這個人是哪個 FB 帳號」—— 比對到了才算一筆 match，Event Match Quality 才會高。</p><pre data-kind="複製">// 送進 CAPI 前，email 要先這樣處理
+      
+</p></section><p data-kind="眉標">(04)</p><h2>用戶資訊（user_data）<em>一定要 hash</em></h2><p>CAPI 要求你上傳 email / 電話 / 姓名等識別資訊，但<strong>必須先 SHA-256 雜湊</strong>。這不是為了資安，是 Meta 會用 hash 去跟他們資料庫比對，找出「這個人是哪個 FB 帳號」—— 比對到了才算一筆 match，Event Match Quality 才會高。</p><pre data-kind="複製">// 送進 CAPI 前，email 要先這樣處理
 const email = 'Alice@Example.com  ';
 const normalized = email.trim().toLowerCase();  // alice@example.com
-const hashed = sha256(normalized);  // 在後端做</pre><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p>
+const hashed = sha256(normalized);  // 在後端做</pre><section data-kind="重點"><p>⚠
+
         電話格式：一定要 E.164（+886912345678），去掉空格連字號。姓名：只留英文字母或中文，全小寫。任何一個欄位格式錯誤，Meta 直接丟棄整筆事件，你在事件管理工具的「診斷」頁籤會看到警告。
-      </p></section></section></main>
+      
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part5/CH5-1.html">← 上一節：Meta Pixel：把 FB/IG 廣告的眼睛 裝上你的網站</a><a class="primary" href="../part5/CH5-3.html">下一節：Google Ads 轉換 + Enhanced Conversions →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="pf"></div></div>

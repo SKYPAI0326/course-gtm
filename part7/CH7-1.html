@@ -597,14 +597,20 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <li>範圍選 <strong>「事件」</strong>（一般參數）或 <strong>「使用者」</strong>（要跟著 user 跨 session 留存，如會員等級）</li>
 <li>維度名稱填顯示名（e.g. 「文章分類」），事件參數填 dataLayer 送的 key（e.g. article_category）</li>
 <li>儲存後 <strong>24–48 小時</strong>才會有資料，之前送的資料無法回填</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>配額限制：</strong>Event 範圍 50 個、User 範圍 25 個。不要把所有事件參數都註冊，挑真的會拿來分群的。常見優先順序：content_category、logged_in、member_tier、plan_type、coupon_used。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>✓</p></section><section data-kind="重點"><p><strong>自訂指標（custom metric）</strong>用於數值型參數要做「加總 / 平均」，例如 video_play_seconds。維度是分群用、指標是加總用，別搞混。</p></section></section><p data-kind="眉標">(02)</p><h2>受眾建立：<em>從行為到廣告清單</em></h2><p>GA4 受眾（Audience）能直接推給 Google Ads 做再行銷清單。進「管理 → 受眾」→「新增受眾」，三種常見模式：</p><table>
+</ol><section data-kind="重點"><p>⚠
+<strong>配額限制：</strong>Event 範圍 50 個、User 範圍 25 個。不要把所有事件參數都註冊，挑真的會拿來分群的。常見優先順序：content_category、logged_in、member_tier、plan_type、coupon_used。
+</p></section><section data-kind="重點"><p>✓
+<strong>自訂指標（custom metric）</strong>用於數值型參數要做「加總 / 平均」，例如 video_play_seconds。維度是分群用、指標是加總用，別搞混。
+</p></section><p data-kind="眉標">(02)</p><h2>受眾建立：<em>從行為到廣告清單</em></h2><p>GA4 受眾（Audience）能直接推給 Google Ads 做再行銷清單。進「管理 → 受眾」→「新增受眾」，三種常見模式：</p><table>
 <thead><tr><th>受眾類型</th><th>條件範例</th><th>用途</th></tr></thead>
 <tbody>
 <tr><td>事件型</td><td>add_to_cart 次數 ≥ 1 AND purchase 次數 = 0</td><td>購物車拋棄再行銷</td></tr>
 <tr><td>序列型</td><td>view_item → add_to_cart（30 天內）</td><td>有意圖但沒加購的高價值流量</td></tr>
 <tr><td>預測型</td><td>預測 7 天內購買機率 &gt; 90 百分位</td><td>給 PMax、Max Conversion Value 用</td></tr>
 </tbody>
-</table><p><strong>存續時間（Membership duration）</strong>預設 30 天，最長 540 天。電商再行銷常設 14–30 天；B2B 線索型業務設 90–180 天。</p><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p>要讓受眾被 Google Ads 用，<strong>必須先在 GA4「管理 → 產品連結 → Google Ads 連結」</strong>接好。LINE LAP、Meta 需要用匯出方式（Audiences → Export to CSV）或 CDP 中介。</p></section></section><p data-kind="眉標">(03)</p><h2>Exploration：<em>回答問題的地方</em></h2><p>標準報表是快速瀏覽用，真要做分析用「探索」（Explore）。五種技術常用：</p><table>
+</table><p><strong>存續時間（Membership duration）</strong>預設 30 天，最長 540 天。電商再行銷常設 14–30 天；B2B 線索型業務設 90–180 天。</p><section data-kind="重點"><p>ℹ
+要讓受眾被 Google Ads 用，<strong>必須先在 GA4「管理 → 產品連結 → Google Ads 連結」</strong>接好。LINE LAP、Meta 需要用匯出方式（Audiences → Export to CSV）或 CDP 中介。
+</p></section><p data-kind="眉標">(03)</p><h2>Exploration：<em>回答問題的地方</em></h2><p>標準報表是快速瀏覽用，真要做分析用「探索」（Explore）。五種技術常用：</p><table>
 <thead><tr><th>技術</th><th>回答什麼</th></tr></thead>
 <tbody>
 <tr><td><strong>自由形式</strong>（Free form）</td><td>Excel 樞紐分析，快速交叉維度與指標</td></tr>
@@ -613,7 +619,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td><strong>區隔重疊</strong>（Segment overlap）</td><td>「高消費者 ∩ 手機用戶 ∩ 回訪者」有多少</td></tr>
 <tr><td><strong>使用者生命週期</strong>（Cohort）</td><td>1 月新客的 30 天 / 90 天留存</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>漏斗探索祕技：</strong>勾「使用開放漏斗」 → 允許用戶中間可以有其他步驟（現實中用戶很少一路連續走完）。還能加上「區隔」做對照：行動 vs 桌機、新客 vs 舊客的漏斗表現差多少，老闆最愛這種圖。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>資料抽樣：</strong>Explore 的事件超過 1,000 萬會觸發抽樣（標準版）、GA4 360 是 10 億。抽樣會導致數字不精確，遇到要改用 BigQuery 匯出做離線分析（GA4 免費版也可以匯出）。</p></section></section><p data-kind="眉標">(04)</p><h2>每週例行<em>五張表</em></h2><p>老闆每週想看的通常是這五張，先把自訂 Explore 存成收藏：</p><ol>
+</table><section data-kind="重點"><p>◆
+<strong>漏斗探索祕技：</strong>勾「使用開放漏斗」 → 允許用戶中間可以有其他步驟（現實中用戶很少一路連續走完）。還能加上「區隔」做對照：行動 vs 桌機、新客 vs 舊客的漏斗表現差多少，老闆最愛這種圖。
+</p></section><section data-kind="重點"><p>⚠
+<strong>資料抽樣：</strong>Explore 的事件超過 1,000 萬會觸發抽樣（標準版）、GA4 360 是 10 億。抽樣會導致數字不精確，遇到要改用 BigQuery 匯出做離線分析（GA4 免費版也可以匯出）。
+</p></section><p data-kind="眉標">(04)</p><h2>每週例行<em>五張表</em></h2><p>老闆每週想看的通常是這五張，先把自訂 Explore 存成收藏：</p><ol>
 <li><strong>來源媒介 × 營收</strong>（Free form：維度=session_source_medium，指標=sessions / conversions / revenue）</li>
 <li><strong>活動 × ROAS</strong>（維度=session_campaign，指標=ad_cost / purchase_revenue / ROAS [計算欄位]）</li>
 <li><strong>電商漏斗</strong>（Funnel：view_item → add_to_cart → begin_checkout → purchase）</li>

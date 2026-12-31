@@ -621,10 +621,13 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div>把行銷漏斗四階段轉成可追蹤的 GA4 事件</div>
 <div class="outcome-item"><div class="outcome-dot"></div>為每個事件標記「要不要送到廣告像素」與「有沒有轉換價值」</div>
 <div class="outcome-item"><div class="outcome-dot"></div>帶走一張可以直接給工程師與老闆看的「埋碼規劃表」</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>埋碼的<em>第一個決策</em>不在 GTM</h2><p>當你打開 GTM，準備新增一個 Tag 的那一刻，事情已經決定完了。重要的決策發生在更早 —— 在一張白紙上，問自己三個問題：</p><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>這門生意的錢，是怎麼賺到的？</strong>（商業模式）<br/>
+</div></figure><p data-kind="眉標">(01)</p><h2>埋碼的<em>第一個決策</em>不在 GTM</h2><p>當你打開 GTM，準備新增一個 Tag 的那一刻，事情已經決定完了。重要的決策發生在更早 —— 在一張白紙上，問自己三個問題：</p><section data-kind="重點"><p>◆
+
+<strong>這門生意的錢，是怎麼賺到的？</strong>（商業模式）<br/>
 <strong>客人從不認識到付錢，中間會做哪些動作？</strong>（行銷漏斗）<br/>
 <strong>哪些動作是「領先指標」，值得被即時衡量？</strong>（KPI）
-      </p></section></section><p>如果這三題沒答清楚就埋碼，你會得到一個滿滿 80 個事件的 GA4 帳戶，但老闆一問「所以這個月廣告有沒有賺錢？」，你找不到答案。</p><figure data-kind="示意"><div class="big-quote">
+      
+</p></section><p>如果這三題沒答清楚就埋碼，你會得到一個滿滿 80 個事件的 GA4 帳戶，但老闆一問「所以這個月廣告有沒有賺錢？」，你找不到答案。</p><figure data-kind="示意"><div class="big-quote">
       技術決定「能不能埋」，<br/><span>規劃決定「該不該埋」。</span>
 </div></figure><p data-kind="眉標">(02)</p><h2>把生意畫成<em>四層漏斗</em></h2><p>不管你做的是電商、B2B、實體店、線上課程，顧客行為都能粗分成四階段。這個框架不是新發明，但它是埋碼規劃的最小公約數。</p><figure data-kind="示意"><div class="funnel">
 <div class="funnel-row">
@@ -667,8 +670,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
           對應事件：<span class="inline-code">purchase</span>、<span class="inline-code">generate_lead</span>、<span class="inline-code">sign_up</span>、<span class="inline-code">contact</span>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p><strong>GA4 的 25 個推薦事件</strong>幾乎都落在這四層裡。這不是巧合 —— Google 自己就是用這個框架設計事件字典的。用它命名，未來要做轉換標記、受眾、Explorations 都省力。
-      </p></section></section><p data-kind="眉標">(03)</p><h2>案例示範：<em>健身房官網</em>的四層事件對應</h2><p>來看一個具體例子。假設你接的案子是一間連鎖健身房，主要目標是「官網預約體驗課」。我們把四層漏斗填進實際事件裡：</p><p data-kind="範例">CASE · 健身房「FitGym 信義店」</p><p data-kind="範例">商業模式：免費體驗課 → 現場銷售年費會籍</p><p data-kind="範例">KPI 排序：<strong>每月體驗課預約數</strong> &gt; 體驗課完成率 &gt; 年費轉換率 &gt; 網站流量</p><table>
+</div></figure><section data-kind="重點"><p>ℹ
+
+<strong>GA4 的 25 個推薦事件</strong>幾乎都落在這四層裡。這不是巧合 —— Google 自己就是用這個框架設計事件字典的。用它命名，未來要做轉換標記、受眾、Explorations 都省力。
+      
+</p></section><p data-kind="眉標">(03)</p><h2>案例示範：<em>健身房官網</em>的四層事件對應</h2><p>來看一個具體例子。假設你接的案子是一間連鎖健身房，主要目標是「官網預約體驗課」。我們把四層漏斗填進實際事件裡：</p><p data-kind="範例">CASE · 健身房「FitGym 信義店」</p><p data-kind="範例">商業模式：免費體驗課 → 現場銷售年費會籍</p><p data-kind="範例">KPI 排序：<strong>每月體驗課預約數</strong> &gt; 體驗課完成率 &gt; 年費轉換率 &gt; 網站流量</p><table>
 <thead>
 <tr>
 <th>漏斗階段</th>
@@ -729,9 +735,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <td>Meta: Lead / Google: Conversion</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>
+</table><section data-kind="重點"><p>💡
+
         看懂這張表，你會發現：<strong>不是每個事件都要送到廣告平台</strong>。送太多反而讓 Meta/Google 演算法困惑。原則是：<strong>漏斗越深的事件，送得越積極</strong>。TOFU 的 scroll 根本不用送，但 BOFU 的 click_phone 一定要送。
-      </p></section></section><p data-kind="眉標">(04)</p><h2>埋碼規劃表：<em>你的工作交付物</em></h2><p>這張表不只是給自己看，它是你對業主、工程師、廣告操盤手溝通的「合約」。完整版應該包含以下 8 個欄位：</p><pre data-kind="複製"># 埋碼規劃表欄位（建議用 Notion / Google Sheet）
+      
+</p></section><p data-kind="眉標">(04)</p><h2>埋碼規劃表：<em>你的工作交付物</em></h2><p>這張表不只是給自己看，它是你對業主、工程師、廣告操盤手溝通的「合約」。完整版應該包含以下 8 個欄位：</p><pre data-kind="複製"># 埋碼規劃表欄位（建議用 Notion / Google Sheet）
 1. 事件名稱 ← GA4 標準或自訂 (snake_case)
 2. 漏斗階段 ← TOFU / MOFU / BOFU / CONV
 3. 觸發條件 ← 人話描述（送出表單、點擊 X 按鈕...）
@@ -739,10 +747,13 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 5. 參數 (Parameters) ← value, currency, item_id...
 6. 是否為轉換 ← 是/否 + 主次標記
 7. 送往的平台 ← GA4 / Meta / Google Ads / LINE
-8. 驗證方式 ← DebugView / Pixel Helper / Tag Assistant</pre><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>新手最常踩的兩個坑：</strong><br/>
+8. 驗證方式 ← DebugView / Pixel Helper / Tag Assistant</pre><section data-kind="重點"><p>⚠
+
+<strong>新手最常踩的兩個坑：</strong><br/>
         ① 把所有事件都標成「轉換」→ Google Ads 出價會失焦，CPA 爆掉<br/>
         ② 事件命名混用大小寫 / 空格 / 中文 → GA4 報表分組錯亂，三個月後沒人看得懂
-      </p></section></section><p>下一節（1.4）我們會專門處理命名規範，包含 snake_case、UTM 參數治理、跨專案的統一字典。先把這張表想清楚，埋碼的 80% 工作就完成了 —— 剩下 20% 才是在 GTM 裡點來點去。</p><figure data-kind="示意"><div class="big-quote">
+      
+</p></section><p>下一節（1.4）我們會專門處理命名規範，包含 snake_case、UTM 參數治理、跨專案的統一字典。先把這張表想清楚，埋碼的 80% 工作就完成了 —— 剩下 20% 才是在 GTM 裡點來點去。</p><figure data-kind="示意"><div class="big-quote">
       好的埋碼規劃師像建築師，<br/><span>開工前畫好藍圖，工人才不會砌錯牆。</span>
 </div></figure></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part1/CH1-4.html">← 上一節：串接容器：將 GTM 容器碼安裝到網站中</a><a class="primary" href="../part1/CH1-6.html">下一節：命名即治理：事件字典與 UTM SOP →</a></nav>

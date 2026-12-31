@@ -601,11 +601,15 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td>4. Request</td><td>DevTools Network → 過濾 collect/tr</td><td>實際 HTTP request 的 payload 對嗎？</td></tr>
 <tr><td>5. 後端（CAPI）</td><td>Server log / Meta Events Manager Test Events</td><td>後端 API 有成功接到嗎？</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>✓</p></section><section data-kind="重點"><p><strong>排查原則：</strong>從 1 往 5 逐層找。若 Layer 2 沒事件 → 回頭查 Layer 1；Layer 3 沒收到 → 查 Layer 4 request。不要亂跳。</p></section></section><p data-kind="眉標">(02)</p><h2>GTM Preview Mode <em>三個必看分頁</em></h2><p>點 Preview → 輸入網址 → Tag Assistant 視窗會打開。網頁上做動作，左側 event 列表會累積。</p><ul>
+</table><section data-kind="重點"><p>✓
+<strong>排查原則：</strong>從 1 往 5 逐層找。若 Layer 2 沒事件 → 回頭查 Layer 1；Layer 3 沒收到 → 查 Layer 4 request。不要亂跳。
+</p></section><p data-kind="眉標">(02)</p><h2>GTM Preview Mode <em>三個必看分頁</em></h2><p>點 Preview → 輸入網址 → Tag Assistant 視窗會打開。網頁上做動作，左側 event 列表會累積。</p><ul>
 <li><strong>Tags</strong> 分頁：哪些 Tag Fired / Not Fired。Not Fired 的滑鼠移上去看「沒觸發的原因」（通常是 trigger 條件不符）</li>
 <li><strong>Variables</strong> 分頁：點任一 event，下方顯示當下所有 Variable 的值。最常用於確認 DLV 有正確取值</li>
 <li><strong>Data Layer</strong> 分頁：看 dataLayer.push 的完整 payload。沒看到自訂事件 → 是前端沒 push，不是 GTM 問題</li>
-</ul><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>Preview 不 work 時：</strong>(1) 用 Chrome 無痕；(2) 關閉 AdBlock / Ghostery 類擴充；(3) 網站若有 CSP 嚴格設定可能擋 Preview iframe —— 跟工程師要求把 tagassistant.google.com 加白名單。</p></section></section><p data-kind="眉標">(03)</p><h2>平台層：<em>DebugView vs Pixel Helper</em></h2><p><strong>GA4 DebugView</strong>（GA4 管理介面 → DebugView）：啟用條件是 Tag 送出時帶 debug_mode: true，或使用 Chrome 擴充「GA Debugger」。Preview Mode 開啟時 GTM 會自動加 debug flag，所以 Preview 期間的事件都會出現在 DebugView。</p><p><strong>Meta Pixel Helper</strong>（Chrome 擴充）：點圖示會列出當前頁面的 Pixel 事件，顯示 Pixel ID、event name、參數、match quality。紅色 = 錯，黃色 = 警告（常見如 AEM 未設定），綠色 = OK。</p><p><strong>Meta Events Manager → Test Events</strong>：專門用於測 CAPI。複製測試 token → 後端事件塞 test_event_code → Events Manager 即時顯示收到的事件，還會提示「Pixel 跟 CAPI 的 event_id 是否配對成功」，查 dedup 超好用。</p><p><strong>TikTok Events Manager → Diagnostics</strong>：介面類似 Meta，顯示事件覆蓋率、match quality、有無重複送。</p><p data-kind="眉標">(04)</p><h2>最硬核：<em>DevTools Network</em></h2><p>所有工具都說 OK 但數據就是不對？打開 DevTools → Network，用關鍵字過濾看實際 HTTP request：</p><table>
+</ul><section data-kind="重點"><p>⚠
+<strong>Preview 不 work 時：</strong>(1) 用 Chrome 無痕；(2) 關閉 AdBlock / Ghostery 類擴充；(3) 網站若有 CSP 嚴格設定可能擋 Preview iframe —— 跟工程師要求把 tagassistant.google.com 加白名單。
+</p></section><p data-kind="眉標">(03)</p><h2>平台層：<em>DebugView vs Pixel Helper</em></h2><p><strong>GA4 DebugView</strong>（GA4 管理介面 → DebugView）：啟用條件是 Tag 送出時帶 debug_mode: true，或使用 Chrome 擴充「GA Debugger」。Preview Mode 開啟時 GTM 會自動加 debug flag，所以 Preview 期間的事件都會出現在 DebugView。</p><p><strong>Meta Pixel Helper</strong>（Chrome 擴充）：點圖示會列出當前頁面的 Pixel 事件，顯示 Pixel ID、event name、參數、match quality。紅色 = 錯，黃色 = 警告（常見如 AEM 未設定），綠色 = OK。</p><p><strong>Meta Events Manager → Test Events</strong>：專門用於測 CAPI。複製測試 token → 後端事件塞 test_event_code → Events Manager 即時顯示收到的事件，還會提示「Pixel 跟 CAPI 的 event_id 是否配對成功」，查 dedup 超好用。</p><p><strong>TikTok Events Manager → Diagnostics</strong>：介面類似 Meta，顯示事件覆蓋率、match quality、有無重複送。</p><p data-kind="眉標">(04)</p><h2>最硬核：<em>DevTools Network</em></h2><p>所有工具都說 OK 但數據就是不對？打開 DevTools → Network，用關鍵字過濾看實際 HTTP request：</p><table>
 <thead><tr><th>平台</th><th>過濾字串</th><th>檢查重點</th></tr></thead>
 <tbody>
 <tr><td>GA4</td><td>collect</td><td>Query String 看 en（event name）、ep.xxx（event params）、tid（Measurement ID）</td></tr>
@@ -613,7 +617,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td>Google Ads</td><td>google-analytics.com/g/collect</td><td>看 _et（conversion tracking）與 tid 開頭 AW-</td></tr>
 <tr><td>TikTok</td><td>analytics.tiktok.com</td><td>看 POST body 的 event、properties</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>疑難雜症指南：</strong>(1) GA4 事件沒進 → 檢查 tid 是否對應正確 property；(2) Meta value 為 0 → 常是 DLV 取不到值，回 GTM Preview 確認；(3) Pixel fire 兩次 → 找重複 Tag 或 DOM 連續觸發事件；(4) CAPI 跟 Pixel dedup 失敗 → event_id 必須兩邊完全一樣（字串、大小寫、前後空白）。</p></section></section></main>
+</table><section data-kind="重點"><p>◆
+<strong>疑難雜症指南：</strong>(1) GA4 事件沒進 → 檢查 tid 是否對應正確 property；(2) Meta value 為 0 → 常是 DLV 取不到值，回 GTM Preview 確認；(3) Pixel fire 兩次 → 找重複 Tag 或 DOM 連續觸發事件；(4) CAPI 跟 Pixel dedup 失敗 → event_id 必須兩邊完全一樣（字串、大小寫、前後空白）。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part4/CH4-4.html">← 上一節：Consent Mode v2：不能忽略的 合規紅線</a><a class="primary" href="../part4/PRAC4-1.html">下一節：從需求到上線：GTM 專案執行的完整工作流 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="pf"></div></div>

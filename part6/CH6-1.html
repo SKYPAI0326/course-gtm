@@ -608,7 +608,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td>add_shipping_info</td><td>填完寄送地址</td><td>選</td></tr>
 <tr><td>purchase</td><td>訂單成立（thank-you 頁）</td><td><strong>必</strong></td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>✓</p></section><section data-kind="重點"><p><strong>最小可行集（3 必 +1 加碼）：</strong>view_item / add_to_cart / purchase + begin_checkout。這四個能撐起 80% 的電商報表。有預算再往上加 view_item_list、add_payment_info 提升 funnel 解析度。</p></section></section><p data-kind="眉標">(02)</p><h2>items array <em>標準欄位</em></h2><p>所有 Ecommerce 事件的主體都是 items（array of object），每個 object 代表一個商品：</p><pre data-kind="複製">dataLayer.push({
+</table><section data-kind="重點"><p>✓
+<strong>最小可行集（3 必 +1 加碼）：</strong>view_item / add_to_cart / purchase + begin_checkout。這四個能撐起 80% 的電商報表。有預算再往上加 view_item_list、add_payment_info 提升 funnel 解析度。
+</p></section><p data-kind="眉標">(02)</p><h2>items array <em>標準欄位</em></h2><p>所有 Ecommerce 事件的主體都是 items（array of object），每個 object 代表一個商品：</p><pre data-kind="複製">dataLayer.push({
   event: 'view_item',
   ecommerce: {
     currency: 'TWD',
@@ -647,7 +649,11 @@ tax: 129,
     coupon: 'SPRING10',
     items: [ /* ... */ ]
   }
-});</pre><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>transaction_id 是 GA4 判斷「重複購買事件」的唯一鍵。</strong>用戶重新整理 thank-you 頁、網速慢按兩次下單、被導回網站，事件都可能重送。有 transaction_id，GA4 會自動去重；沒有就每次都計 1 單。訂單編號直接用，不要自己組字串。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>value 的陷阱：</strong>value = sum(items.price × items.quantity)。寫 dataLayer 時不要把 tax、shipping 加進 value，GA4 會重複計算。tax 跟 shipping 獨立欄位送就好。ROAS 報表才能分開看淨商品銷售 vs 總營收。</p></section></section><p data-kind="眉標">(04)</p><h2>GTM 端<em>怎麼取</em></h2><p>GA4 Tag 預設就認得 ecommerce 物件。設定很簡單：</p><ul>
+});</pre><section data-kind="重點"><p>⚠
+<strong>transaction_id 是 GA4 判斷「重複購買事件」的唯一鍵。</strong>用戶重新整理 thank-you 頁、網速慢按兩次下單、被導回網站，事件都可能重送。有 transaction_id，GA4 會自動去重；沒有就每次都計 1 單。訂單編號直接用，不要自己組字串。
+</p></section><section data-kind="重點"><p>◆
+<strong>value 的陷阱：</strong>value = sum(items.price × items.quantity)。寫 dataLayer 時不要把 tax、shipping 加進 value，GA4 會重複計算。tax 跟 shipping 獨立欄位送就好。ROAS 報表才能分開看淨商品銷售 vs 總營收。
+</p></section><p data-kind="眉標">(04)</p><h2>GTM 端<em>怎麼取</em></h2><p>GA4 Tag 預設就認得 ecommerce 物件。設定很簡單：</p><ul>
 <li>Tag 類型 → <strong>Google Analytics: GA4 Event</strong></li>
 <li>Event Name → {{Event}}（用內建 Event 變數自動帶入 view_item / purchase）</li>
 <li>下方 <strong>More Settings → Ecommerce → Send Ecommerce data</strong> 勾起來，Data Source 選 <strong>Data Layer</strong></li>

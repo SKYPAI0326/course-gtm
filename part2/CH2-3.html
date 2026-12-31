@@ -600,23 +600,35 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div>開啟 GTM 的「內建點擊變數」</div>
 <div class="outcome-item"><div class="outcome-dot"></div>運用 CSS 選擇器設定「特定元素」的觸發條件</div>
 <div class="outcome-item"><div class="outcome-dot"></div>建立並命名規範的 GA4 事件代碼</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>喚醒 <em>點擊變數</em></h2><p>GTM 預設處於省電模式，不會去紀錄點擊的細節（如 Class 或 ID）。在開始設定前，我們必須先把這些變數「打開」。</p><section data-kind="步驟" data-label="1"><h3>進入變數設定</h3><p>點擊 GTM 左側選單的「變數 (Variables)」，然後點擊右上角的「設定 (Configure)」。</p></section><section data-kind="步驟" data-label="2"><h3>勾選點擊相關變數</h3><p>在右側滑出的清單中找到「點擊 (Clicks)」區塊，將以下變數全部打勾：Click Element、Click Classes、Click ID、Click Target、Click Text、Click URL，然後關閉清單。這些變數對應按鈕的各種特徵，全部開啟才能靈活設定條件。</p></section><p data-kind="眉標">(02)</p><h2>建立帶有條件的 <em>Trigger</em></h2><p>接下來，我們要告訴 GTM：「只有當點擊的按鈕符合我們上一節找到的特徵時，才算數」。</p><section data-kind="步驟" data-label="1"><h3>新增觸發條件</h3><p>點擊「觸發條件」&gt;「新增」。命名為 <strong>「點擊 - 特定優惠按鈕」</strong>。類型選擇 <strong>「點擊 - 所有元素 (All Elements)」</strong>。</p></section><section data-kind="步驟" data-label="2"><h3>設定過濾條件</h3><p>觸發條件預設是「<strong>所有點擊 (All Clicks)</strong>」——代表頁面上任何點擊都會觸發，不是我們要的。點擊「所有點擊」旁的下拉箭頭，改為「<strong>部分點擊 (Some Clicks)</strong>」。切換後畫面會出現條件列，點擊「<strong>新增條件</strong>」，左側下拉選擇 <strong>「Click Element」</strong>，中間條件選擇 <strong>「符合 CSS 選擇器 (matches CSS selector)」</strong>。</p></section><section data-kind="步驟" data-label="3"><h3>填入特徵字串</h3><p>在最後一個欄位，填入上一節找到的值。如果是 ID，填寫 #你的ID；如果是 Class，填寫 .你的Class。我們練習網站的按鈕填寫：.promo-btn-01 a.uagb-buttons-repeater。儲存！</p></section><section data-kind="重點"><section data-kind="重點"><p>🔎</p></section><section data-kind="重點"><p><strong>為何要指定到子層 a？</strong><br/>
+</div></figure><p data-kind="眉標">(01)</p><h2>喚醒 <em>點擊變數</em></h2><p>GTM 預設處於省電模式，不會去紀錄點擊的細節（如 Class 或 ID）。在開始設定前，我們必須先把這些變數「打開」。</p><section data-kind="步驟" data-label="1"><h3>進入變數設定</h3><p>點擊 GTM 左側選單的「變數 (Variables)」，然後點擊右上角的「設定 (Configure)」。</p></section><section data-kind="步驟" data-label="2"><h3>勾選點擊相關變數</h3><p>在右側滑出的清單中找到「點擊 (Clicks)」區塊，將以下變數全部打勾：Click Element、Click Classes、Click ID、Click Target、Click Text、Click URL，然後關閉清單。這些變數對應按鈕的各種特徵，全部開啟才能靈活設定條件。</p></section><p data-kind="眉標">(02)</p><h2>建立帶有條件的 <em>Trigger</em></h2><p>接下來，我們要告訴 GTM：「只有當點擊的按鈕符合我們上一節找到的特徵時，才算數」。</p><section data-kind="步驟" data-label="1"><h3>新增觸發條件</h3><p>點擊「觸發條件」&gt;「新增」。命名為 <strong>「點擊 - 特定優惠按鈕」</strong>。類型選擇 <strong>「點擊 - 所有元素 (All Elements)」</strong>。</p></section><section data-kind="步驟" data-label="2"><h3>設定過濾條件</h3><p>觸發條件預設是「<strong>所有點擊 (All Clicks)</strong>」——代表頁面上任何點擊都會觸發，不是我們要的。點擊「所有點擊」旁的下拉箭頭，改為「<strong>部分點擊 (Some Clicks)</strong>」。切換後畫面會出現條件列，點擊「<strong>新增條件</strong>」，左側下拉選擇 <strong>「Click Element」</strong>，中間條件選擇 <strong>「符合 CSS 選擇器 (matches CSS selector)」</strong>。</p></section><section data-kind="步驟" data-label="3"><h3>填入特徵字串</h3><p>在最後一個欄位，填入上一節找到的值。如果是 ID，填寫 #你的ID；如果是 Class，填寫 .你的Class。我們練習網站的按鈕填寫：.promo-btn-01 a.uagb-buttons-repeater。儲存！</p></section><section data-kind="重點"><p>🔎
+
+<strong>為何要指定到子層 a？</strong><br/>
         當你點擊一個按鈕，瀏覽器記錄的「Click Element」是你<em>實際碰到的那層</em>——通常是最內層的 &lt;a&gt;，而不是包在外面的 div。如果選擇器只寫 .promo-btn-01，GTM 比對時找不到這個 class，事件就不會觸發。用 Chrome 的 Inspect 看到哪一層被 highlight，就寫到哪一層。
-      </p></section></section><p data-kind="眉標">(03)</p><h2>發射 <em>GA4 事件代碼</em></h2><p>萬事俱備，只欠東風。我們要把剛剛建立的觸發條件，綁定到一個負責發送資料的代碼上：</p><ul>
+      
+</p></section><p data-kind="眉標">(03)</p><h2>發射 <em>GA4 事件代碼</em></h2><p>萬事俱備，只欠東風。我們要把剛剛建立的觸發條件，綁定到一個負責發送資料的代碼上：</p><ul>
 <li>新增代碼，類型選擇 <strong>「Google Analytics: GA4 事件」</strong>。</li>
 <li>評估 ID：點欄位旁的選取鈕，選擇在 2.1 建立的 <strong>Google 代碼</strong>（GTM 會顯示「在這個容器中找到了 Google 代碼」的提示，確認後選取即可）。不需要手動輸入 G- 開頭的 ID。</li>
 <li>事件名稱：填寫 click_promo_button。（⚠️請養成使用全小寫英文加底線的好習慣）</li>
 <li>觸發條件：選擇剛剛建立好的 <strong>「點擊 - 特定優惠按鈕」</strong>。儲存。</li>
-</ul><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p><strong>為什麼選取 Google 代碼，而不是手動輸入 ID？</strong><br/>
+</ul><section data-kind="重點"><p>ℹ
+
+<strong>為什麼選取 Google 代碼，而不是手動輸入 ID？</strong><br/>
         選取方式讓所有事件代碼都引用同一個來源。未來若評估 ID 需要更換，只需修改 CH2-1 建立的那一個 Google 代碼，全部事件代碼自動跟著更新，不必逐一修改。<br/><br/>
 <strong>進階做法：常數變數（Constant Variable）</strong><br/>
         資深設定者也常在 GTM「變數」中新增一個類型為「常數」的變數，命名為 GA4_ID，內容填入評估 ID。之後所有代碼只要在 ID 欄位選取 {{GA4_ID}} 即可，效果相同。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚡</p></section><section data-kind="重點"><p><strong>按鈕有 href 連結時的注意事項</strong><br/>
+      
+</p></section><section data-kind="重點"><p>⚡
+
+<strong>按鈕有 href 連結時的注意事項</strong><br/>
         若按鈕點擊後會跳頁，瀏覽器可能在 GTM 來得及發送事件前就離開了當前頁面。有兩種解法：<br/>
         ① 在 GA4 事件代碼的「更多設定」中，加入欄位 transport_type，值設為 beacon，讓瀏覽器在背景完成發送再跳頁。<br/>
         ② 或把觸發條件類型改為「<strong>點擊 - 僅連結 (Just Links)</strong>」，GTM 會自動等事件發出後才放行跳頁。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>🔍</p></section><section data-kind="重點"><p><strong>驗收時間：</strong>打開預覽模式，去網站上點擊那個按鈕，看看 Tag Assistant 的時間軸中，這個 GA4 事件代碼是否成功跳到了 <strong>Tags Fired</strong> 區塊？
-      </p></section></section></main>
+      
+</p></section><section data-kind="重點"><p>🔍
+
+<strong>驗收時間：</strong>打開預覽模式，去網站上點擊那個按鈕，看看 Tag Assistant 的時間軸中，這個 GA4 事件代碼是否成功跳到了 <strong>Tags Fired</strong> 區塊？
+      
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part2/CH2-2.html">← 上一節：脫離工程師的必殺技：看懂網頁骨架與 CSS 選擇器</a><a class="primary" href="../part2/PRAC2-1.html">下一節：GA4 事件命名健檢表 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="progressFill"></div></div>

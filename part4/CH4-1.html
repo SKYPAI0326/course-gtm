@@ -613,10 +613,13 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </div></figure><p data-kind="眉標">(02)</p><h2>尋找隱藏的 <em>Data Layer</em></h2><p>還記得我們在 PART 1 安裝的 <strong>GTM4WP</strong> 外掛嗎？它的強大之處就在於：它是一位非常勤奮的服務生，已經幫我們寫好了一大堆「點餐單」。</p><p>你可以打開 GTM 的「預覽模式 (Preview)」，點進你測試網站的一篇<strong>文章（不是首頁）</strong>：</p><ul>
 <li>在 Tag Assistant 的左側時間軸，你會看到很多事件。</li>
 <li>點擊任何一個事件，然後切換到上方的 <strong>「Data Layer」分頁</strong>。</li>
-</ul><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>請在「文章」頁面操作，不要在首頁</strong><br/>
+</ul><section data-kind="重點"><p>💡
+
+<strong>請在「文章」頁面操作，不要在首頁</strong><br/>
         Data Layer 的內容會依頁面類型不同而改變。首頁是 WordPress 的「頁面（page）」類型，不具備分類欄位，所以 pagePostCategory 不會出現，pagePostType 也會顯示 "page" 而非 "post"。<br/><br/>
         請在測試網站後台新增一篇文章並設定分類，或直接瀏覽已有的文章頁面，才能看到以下完整的資料層內容。
-      </p></section></section><pre data-kind="複製">// 在文章頁面的 Data Layer 分頁裡，你會看到類似這樣的程式碼：
+      
+</p></section><pre data-kind="複製">// 在文章頁面的 Data Layer 分頁裡，你會看到類似這樣的程式碼：
 
 {
 
@@ -626,16 +629,22 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 
   "pagePostAuthor": "admin"
 
-}</pre><p>這些就是外掛自動推播給 GTM 的精美數據！（作者欄位顯示的是 WordPress 的使用者帳號名稱）</p><p data-kind="眉標">(03)</p><h2>接收暗號：<em>建立資料層變數</em></h2><p>現在櫃檯（GTM）看到這張單子了，我們要教它如何把單子上的資訊「抄寫」到報表裡。</p><section data-kind="重點"><section data-kind="重點"><p>🛠️</p></section><section data-kind="重點"><p><strong>操作步驟：</strong><br/>
+}</pre><p>這些就是外掛自動推播給 GTM 的精美數據！（作者欄位顯示的是 WordPress 的使用者帳號名稱）</p><p data-kind="眉標">(03)</p><h2>接收暗號：<em>建立資料層變數</em></h2><p>現在櫃檯（GTM）看到這張單子了，我們要教它如何把單子上的資訊「抄寫」到報表裡。</p><section data-kind="重點"><p>🛠️
+
+<strong>操作步驟：</strong><br/>
         1. 在 GTM 左側選單點擊「變數」，往下捲到「使用者定義的變數」，點擊「新增」。<br/>
         2. 點擊右上角的鉛筆圖示或「變數類型」區塊，選擇 <strong>「資料層變數 (Data Layer Variable)」</strong>。<br/>
         3. 在下方出現的「<strong>資料層變數名稱</strong>」欄位中，一字不差地填入 pagePostCategory（大小寫需完全一致）。<br/>
         4. 「<strong>資料層版本</strong>」保持預設的「<strong>版本 2</strong>」即可，無需更改。版本 1 是舊版的點式記法（如 page.category），版本 2 支援現代的巢狀物件結構，GTM4WP 外掛推送的資料也是版本 2 格式，因此一律選版本 2。<br/>
         5. 點擊頁面左上角的變數名稱欄位（預設顯示「未命名的變數」），將它改為 DLV - 文章分類，然後點擊右上角「儲存」。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>★</p></section><section data-kind="重點"><p><strong>恭喜升級！</strong><br/>
+      
+</p></section><section data-kind="重點"><p>★
+
+<strong>恭喜升級！</strong><br/>
         現在你已經學會建立「資料層變數」了！未來在發送 GA4 事件時，你就可以把這個變數當作「參數」送出去（例如：紀錄使用者最常看哪個「分類」的文章）。<br/><br/>
         下一節，我們將介紹另一個極為實用的進階變數工具：Lookup Table（查表變數）。
-      </p></section></section></main>
+      
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../index.html">← 課程總目錄</a><a class="primary" href="../part4/CH4-2.html">下一節：拯救雜亂報表：運用 Lookup Table (查表變數) →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="progressFill"></div></div>

@@ -598,13 +598,19 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div>學會如何從 GTM 後台建立並複製容器 ID</div>
 <div class="outcome-item"><div class="outcome-dot"></div>掌握 GTM4WP 外掛的基本設定與啟動方式</div>
 <div class="outcome-item"><div class="outcome-dot"></div>使用 Tag Assistant 確認 GTM 是否成功連線</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>第一步：取得 <em>GTM 容器 ID</em></h2><p>請先前往 tagmanager.google.com 並登入你的 Google 帳號。建立一個新的容器（帳戶名稱填寫你的公司，容器類型選擇「網頁」）。</p><p>建立完成後，系統會自動彈出一個包含程式碼的視窗，但你<strong>不需要</strong>複製那一大串程式碼。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>重點資訊：</strong>關閉那個視窗。請看 GTM 介面頂端的藍色橫幅，那裡有一組像是 <strong>GTM-XXXXXXX</strong> 的字串。這就是你的容器 ID，請把它複製下來，在 WordPress 裡我們只需要這個 ID 就夠了。
-      </p></section></section><p data-kind="眉標">(02)</p><h2>第二步：設定 <em>GTM4WP</em> 外掛</h2><p>為了避免手動修改程式碼出錯，以及為了未來能輕鬆抓取「資料層 (Data Layer)」的高級數據，我們在範例網站中已經幫你預裝了由 Thomas Geiger 開發的神級外掛：<strong>GTM4WP</strong>。</p><section data-kind="步驟" data-label="1"><h3>進入設定畫面</h3><p>登入你的測試網站後台。點擊左側選單的 <strong>設定 &gt; Google Tag Manager</strong>。</p></section><section data-kind="步驟" data-label="2"><h3>填入 GTM ID</h3><p>在「Google Tag Manager ID」欄位中，貼上你剛剛複製的 <strong>GTM-XXXXXXX</strong>。</p></section><section data-kind="步驟" data-label="3"><h3>啟動容器並儲存</h3><p>確定下方的「Container code on/off」狀態是勾選為 <strong>ON</strong>。拉到頁面最下方，點擊「儲存設定」。</p></section><p data-kind="眉標">(03)</p><h2>驗證：<em>成功了嗎？</em></h2><p>最簡單的驗證方式是回到 GTM 後台，點擊右上角的 <strong>「預覽 (Preview)」</strong> 按鈕。</p><ul>
+</div></figure><p data-kind="眉標">(01)</p><h2>第一步：取得 <em>GTM 容器 ID</em></h2><p>請先前往 tagmanager.google.com 並登入你的 Google 帳號。建立一個新的容器（帳戶名稱填寫你的公司，容器類型選擇「網頁」）。</p><p>建立完成後，系統會自動彈出一個包含程式碼的視窗，但你<strong>不需要</strong>複製那一大串程式碼。</p><section data-kind="重點"><p>💡
+
+<strong>重點資訊：</strong>關閉那個視窗。請看 GTM 介面頂端的藍色橫幅，那裡有一組像是 <strong>GTM-XXXXXXX</strong> 的字串。這就是你的容器 ID，請把它複製下來，在 WordPress 裡我們只需要這個 ID 就夠了。
+      
+</p></section><p data-kind="眉標">(02)</p><h2>第二步：設定 <em>GTM4WP</em> 外掛</h2><p>為了避免手動修改程式碼出錯，以及為了未來能輕鬆抓取「資料層 (Data Layer)」的高級數據，我們在範例網站中已經幫你預裝了由 Thomas Geiger 開發的神級外掛：<strong>GTM4WP</strong>。</p><section data-kind="步驟" data-label="1"><h3>進入設定畫面</h3><p>登入你的測試網站後台。點擊左側選單的 <strong>設定 &gt; Google Tag Manager</strong>。</p></section><section data-kind="步驟" data-label="2"><h3>填入 GTM ID</h3><p>在「Google Tag Manager ID」欄位中，貼上你剛剛複製的 <strong>GTM-XXXXXXX</strong>。</p></section><section data-kind="步驟" data-label="3"><h3>啟動容器並儲存</h3><p>確定下方的「Container code on/off」狀態是勾選為 <strong>ON</strong>。拉到頁面最下方，點擊「儲存設定」。</p></section><p data-kind="眉標">(03)</p><h2>驗證：<em>成功了嗎？</em></h2><p>最簡單的驗證方式是回到 GTM 後台，點擊右上角的 <strong>「預覽 (Preview)」</strong> 按鈕。</p><ul>
 <li>在彈出的視窗中輸入你本機測試網站的網址（如 http://teaching-demo.local）。</li>
 <li>如果順利彈出一個新視窗，且原視窗顯示 <strong>"Connected!"</strong>，這代表 GTM 已經成功進駐你的網站了！</li>
-</ul><section data-kind="重點"><section data-kind="重點"><p>🎉</p></section><section data-kind="重點"><p><strong>恭喜完成基礎建設！</strong><br/>
+</ul><section data-kind="重點"><p>🎉
+
+<strong>恭喜完成基礎建設！</strong><br/>
         PART 1 正式結束。現在你已經擁有一個完全由你掌控、且正確掛載 GTM 的實驗室。準備好迎接 PART 2，我們要把真實的數據送到 GA4 囉！
-      </p></section></section></main>
+      
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part1/CH1-3.html">← 上一節：一鍵打造實驗室：匯入課程專用網站 (LocalWP)</a><a class="primary" href="../part1/CH1-5.html">下一節：行銷漏斗 → KPI → 事件：一張表把「為什麼埋」講清楚 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="progressFill"></div></div>

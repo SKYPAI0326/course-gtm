@@ -609,14 +609,17 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <li>/contact-us-2026-v2/</li>
 <li>/request-quote-main/</li>
 <li>/support-center/</li>
-</ul><p>這些網址不僅難看，如果哪天網址改了，報表就會斷掉。<strong>對照表 (Lookup Table) 就是為了解決這個問題而生的。</strong>它能自動擔任翻譯官，當 GTM 看到 A 網址，就自動把它翻譯成 B 名字。</p><p data-kind="眉標">(02)</p><h2>設定 <em>Lookup Table</em></h2><section data-kind="重點"><section data-kind="重點"><p>🛠️</p></section><section data-kind="重點"><p><strong>操作步驟：</strong><br/>
+</ul><p>這些網址不僅難看，如果哪天網址改了，報表就會斷掉。<strong>對照表 (Lookup Table) 就是為了解決這個問題而生的。</strong>它能自動擔任翻譯官，當 GTM 看到 A 網址，就自動把它翻譯成 B 名字。</p><p data-kind="眉標">(02)</p><h2>設定 <em>Lookup Table</em></h2><section data-kind="重點"><p>🛠️
+
+<strong>操作步驟：</strong><br/>
         1. 在 GTM 新增一個「使用者定義的變數」，變數類型選擇 <strong>「對照表 (Lookup Table)」</strong>。<br/>
         2. <strong>輸入變數（Input Variable）</strong>欄位：點右側的樂高積木圖示，選擇 <strong>{{Page Path}}</strong>。這代表「以當前頁面路徑作為查表依據」。<br/>
         3. 點擊下方的「<strong>新增列</strong>」，每按一次新增一組對照。每列有兩個欄位：<br/>
            ・左欄「<strong>輸入值 (Input)</strong>」：填入頁面路徑，例如 /contact/<br/>
            ・右欄「<strong>輸出值 (Output)</strong>」：填入對應的可讀名稱，例如 一般聯絡表單<br/>
         4. 依照下表重複新增，直到所有頁面都建立對照。
-      </p></section></section><table>
+      
+</p></section><table>
 <thead>
 <tr>
 <th>輸入 (當 Page Path 是...)</th>
@@ -637,9 +640,12 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <td>售後服務維修</td>
 </tr>
 </tbody>
-</table><p>所有列填完後，勾選下方的「<strong>設定預設值 (Set Default Value)</strong>」，填入 <strong>「其他表單」</strong>。若不勾選，當使用者從不在清單上的頁面送出表單，這個變數的值會是空白，GA4 報表就會出現空值列。建議一律勾選並填入備用名稱。</p><p>將這個變數命名為 Lookup - 表單名稱（左上角欄位），然後儲存。</p><p data-kind="眉標">(03)</p><h2>讓報表煥然一新</h2><p>現在，回到我們上一節建立的「表單送出 GA4 事件代碼」。</p><p>在事件參數裡新增一個參數名為 form_name，右邊的參數值請選擇剛剛建好的 <strong>{{Lookup - 表單名稱}}</strong> 變數。</p><section data-kind="重點"><section data-kind="重點"><p>✨</p></section><section data-kind="重點"><p><strong>魔法發生了：</strong><br/>
+</table><p>所有列填完後，勾選下方的「<strong>設定預設值 (Set Default Value)</strong>」，填入 <strong>「其他表單」</strong>。若不勾選，當使用者從不在清單上的頁面送出表單，這個變數的值會是空白，GA4 報表就會出現空值列。建議一律勾選並填入備用名稱。</p><p>將這個變數命名為 Lookup - 表單名稱（左上角欄位），然後儲存。</p><p data-kind="眉標">(03)</p><h2>讓報表煥然一新</h2><p>現在，回到我們上一節建立的「表單送出 GA4 事件代碼」。</p><p>在事件參數裡新增一個參數名為 form_name，右邊的參數值請選擇剛剛建好的 <strong>{{Lookup - 表單名稱}}</strong> 變數。</p><section data-kind="重點"><p>✨
+
+<strong>魔法發生了：</strong><br/>
         從今以後，不論使用者在哪個頁面送出表單，你的 GA4 報表裡只會出現乾淨俐落的「一般聯絡表單」、「報價申請」等中文標籤。如果網址變了，你只需要在 GTM 修改對照表，完全不用動代碼！
-      </p></section></section></main>
+      
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part4/CH4-1.html">← 上一節：打通任督二脈：什麼是資料層 (Data Layer)？</a><a class="primary" href="../part4/CH4-3.html">下一節：確保萬無一失：預覽模式與版本發布守則 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="progressFill"></div></div>

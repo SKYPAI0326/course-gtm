@@ -610,9 +610,11 @@ _lt('send', 'cv', {
   type: 'Conversion',
   args: {value: {{DLV - value}}, currency: 'TWD'}
 }, ['{{LINE_TAG_ID}}']);
-&lt;/script&gt;</pre><p data-kind="眉標">(02)</p><h2>LINE 獨有的<em>Cross Tag</em></h2><p>LINE 後台的「Cross Tag」是跨網站再行銷用的 —— 如果業主同時經營兩個品牌站，可以建 Cross Tag 把兩站的流量歸併成同一個 audience pool。設定時在 GTM 多一個 Custom HTML Tag，呼叫：</p><pre data-kind="複製">_lt('send', 'ct', {argsName: 'cross_tag'}, ['{{LINE_TAG_ID}}']);</pre><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p>
+&lt;/script&gt;</pre><p data-kind="眉標">(02)</p><h2>LINE 獨有的<em>Cross Tag</em></h2><p>LINE 後台的「Cross Tag」是跨網站再行銷用的 —— 如果業主同時經營兩個品牌站，可以建 Cross Tag 把兩站的流量歸併成同一個 audience pool。設定時在 GTM 多一個 Custom HTML Tag，呼叫：</p><pre data-kind="複製">_lt('send', 'ct', {argsName: 'cross_tag'}, ['{{LINE_TAG_ID}}']);</pre><section data-kind="重點"><p>ℹ
+
         LINE 廣告與 Meta/Google 最大的差別：<strong>LINE 官方帳號本身是流量來源</strong>。一個有 LINE OA 的業主，真正的歸因應該是「LINE 廣告 → 加入好友 → 在 OA 內消費」，這段 OA 內的轉換要靠 LINE 官方帳號後台的 API 回傳，GTM 管不到。這一塊屬於進階議題。
-      </p></section></section><p data-kind="眉標">(03)</p><h2>TikTok Pixel：<em>三種事件寫法</em></h2><p>TikTok Ads Manager → 資產 → 事件 → Web Events → 建立 Pixel。拿到 Pixel Code（例如 C4A1B2C3D4E5F6G7H8I9J0）。基底碼：</p><pre data-kind="複製">&lt;script&gt;
+      
+</p></section><p data-kind="眉標">(03)</p><h2>TikTok Pixel：<em>三種事件寫法</em></h2><p>TikTok Ads Manager → 資產 → 事件 → Web Events → 建立 Pixel。拿到 Pixel Code（例如 C4A1B2C3D4E5F6G7H8I9J0）。基底碼：</p><pre data-kind="複製">&lt;script&gt;
 !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
 ttq.methods=["page","track","identify","instances","ready"];
 ttq.setAndDefer=function(e,n){e[n]=function(){e.push([n].concat([].slice.call(arguments,0)))}};
@@ -636,9 +638,11 @@ ttq.load('{{TIKTOK_PIXEL_ID}}');ttq.page();
 <li>需要 Access-Token（TikTok 開發者後台申請）</li>
 <li>用 event_id 做 dedup（跟 Meta CAPI 同思路）</li>
 <li>Events API 的 <strong>Event Match Quality 分數 &gt; 70</strong> 才算健康</li>
-</ul><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p>
+</ul><section data-kind="重點"><p>⚠
+
         2024 後 TikTok 廣告成效開始重度依賴 CAPI 資料，只裝 Pixel 的帳戶 CPA 會比同行貴 30-50%。真要投 TikTok 必補 Events API。
-      </p></section></section></main>
+      
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part5/CH5-3.html">← 上一節：Google Ads 轉換 + Enhanced Conversions</a><a class="primary" href="../part5/PRAC5-1.html">下一節：三平台轉換 同時回報驗證 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="pf"></div></div>

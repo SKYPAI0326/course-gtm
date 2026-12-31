@@ -596,7 +596,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <li>設定 → 填入 GTM Container ID（GTM-XXXXXX）→ 勾 <strong>「放進 &lt;body&gt; 第一個子元素」</strong>（這是 Google 建議位置）</li>
 <li>切到 <strong>Integration → WooCommerce</strong> 分頁 → 勾「Track classic e-commerce」跟「Track enhanced e-commerce」→ 選 <strong>「GA4 events」</strong>（不要用舊 UA 格式）</li>
 <li>儲存後，去商品頁打開 Console 打 dataLayer，應該看到 view_item 跟 ecommerce.items。有就成功</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p><strong>GTM4WP 自動包辦：</strong>view_item_list（分類頁）、select_item（點擊清單）、view_item（商品頁）、add_to_cart（加購）、remove_from_cart、begin_checkout、purchase。台幣商店記得 WooCommerce 貨幣選 TWD，外掛會直接帶進 currency。</p></section></section><p data-kind="眉標">(02)</p><h2>客製場景：<em>手寫 PHP hook</em></h2><p>外掛無法滿足時（例如要加非標準欄位、公司 SKU 與 WooCommerce product ID 不一致），用 WooCommerce 提供的 action hook 自己輸出 dataLayer：</p><pre data-kind="複製">// functions.php 或自訂 plugin
+</ol><section data-kind="重點"><p>ℹ
+<strong>GTM4WP 自動包辦：</strong>view_item_list（分類頁）、select_item（點擊清單）、view_item（商品頁）、add_to_cart（加購）、remove_from_cart、begin_checkout、purchase。台幣商店記得 WooCommerce 貨幣選 TWD，外掛會直接帶進 currency。
+</p></section><p data-kind="眉標">(02)</p><h2>客製場景：<em>手寫 PHP hook</em></h2><p>外掛無法滿足時（例如要加非標準欄位、公司 SKU 與 WooCommerce product ID 不一致），用 WooCommerce 提供的 action hook 自己輸出 dataLayer：</p><pre data-kind="複製">// functions.php 或自訂 plugin
 add_action('woocommerce_after_single_product', function(){
   global $product;
   if(!$product) return;
@@ -619,7 +621,9 @@ add_action('woocommerce_after_single_product', function(){
   });
   &lt;/script&gt;
   &lt;?php
-});</pre><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>先 push ecommerce: null 再 push 新事件</strong> —— 這是 GA4 官方建議。WooCommerce 結帳頁會經過多個步驟，如果不清除，前一筆 items 會殘留到下一個事件。忘了這一步，報表會出現買了一堆但金額為 0 的幽靈訂單。</p></section></section><p data-kind="眉標">(03)</p><h2>AJAX 加購：<em>cart hook 接手</em></h2><p>WooCommerce 大多數主題的「加入購物車」按鈕是 AJAX 觸發，頁面不重新載入。GTM4WP 會自動接 added_to_cart 的 jQuery 事件。如果自己寫，可以監聽：</p><pre data-kind="複製">// 放在 WP footer.php 或 child theme 的 JS 檔
+});</pre><section data-kind="重點"><p>⚠
+<strong>先 push ecommerce: null 再 push 新事件</strong> —— 這是 GA4 官方建議。WooCommerce 結帳頁會經過多個步驟，如果不清除，前一筆 items 會殘留到下一個事件。忘了這一步，報表會出現買了一堆但金額為 0 的幽靈訂單。
+</p></section><p data-kind="眉標">(03)</p><h2>AJAX 加購：<em>cart hook 接手</em></h2><p>WooCommerce 大多數主題的「加入購物車」按鈕是 AJAX 觸發，頁面不重新載入。GTM4WP 會自動接 added_to_cart 的 jQuery 事件。如果自己寫，可以監聽：</p><pre data-kind="複製">// 放在 WP footer.php 或 child theme 的 JS 檔
 jQuery(document.body).on('added_to_cart', function(evt, fragments, cart_hash, btn){
   var pid = btn.data('product_id'),
       name = btn.data('product_name') || btn.closest('.product').find('.woocommerce-loop-product__title').text(),
@@ -658,7 +662,9 @@ jQuery(document.body).on('added_to_cart', function(evt, fragments, cart_hash, bt
     ]
   ];
   echo '&lt;script&gt;dataLayer.push({ecommerce:null});dataLayer.push('.wp_json_encode($payload).');&lt;/script&gt;';
-});</pre><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>踩雷常見：</strong>(1) 用戶重新整理 thank-you → 事件重送，transaction_id 讓 GA4 自動去重；(2) 用 LINE Pay / 綠界的「跳轉付款」流程，thank-you 可能沒真的被訪問 → 改用 woocommerce_order_status_completed 搭配 Webhook 進 GA4 MP API；(3) Meta Pixel 與 CAPI 的 event_id 統一用 order_number。</p></section></section></main>
+});</pre><section data-kind="重點"><p>◆
+<strong>踩雷常見：</strong>(1) 用戶重新整理 thank-you → 事件重送，transaction_id 讓 GA4 自動去重；(2) 用 LINE Pay / 綠界的「跳轉付款」流程，thank-you 可能沒真的被訪問 → 改用 woocommerce_order_status_completed 搭配 Webhook 進 GA4 MP API；(3) Meta Pixel 與 CAPI 的 event_id 統一用 order_number。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part6/CH6-1.html">← 上一節：GA4 Ecommerce：items array 才是核心</a><a class="primary" href="../part6/CH6-3.html">下一節：ROAS 與歸因模型：數字背後的 預算語言 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="pf"></div></div>

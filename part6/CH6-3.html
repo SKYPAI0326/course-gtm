@@ -601,7 +601,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td><strong>LTV</strong></td><td>平均客單 × 回購次數 × 毛利率</td><td>能花多少去獲取新客</td></tr>
 <tr><td><strong>Payback Period</strong></td><td>CAC / 月毛利貢獻</td><td>幾個月回本</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>✓</p></section><section data-kind="重點"><p><strong>台灣電商常見陷阱：</strong>只看 Meta 自報 ROAS = 8 就加碼，結果 Blended ROAS 只有 2.1。原因是 Meta 把自然流量的訂單也記在 CAPI 上（view-through 歸因）。看 MER 才是老闆真正在意的數字。</p></section></section><p data-kind="眉標">(02)</p><h2>六種歸因模型：<em>哪個講真話</em></h2><p>用戶從廣告 → 部落格 → Google 搜尋 → 購買，中間經過三個渠道。這筆 1,000 元的營收，誰收？</p><table>
+</table><section data-kind="重點"><p>✓
+<strong>台灣電商常見陷阱：</strong>只看 Meta 自報 ROAS = 8 就加碼，結果 Blended ROAS 只有 2.1。原因是 Meta 把自然流量的訂單也記在 CAPI 上（view-through 歸因）。看 MER 才是老闆真正在意的數字。
+</p></section><p data-kind="眉標">(02)</p><h2>六種歸因模型：<em>哪個講真話</em></h2><p>用戶從廣告 → 部落格 → Google 搜尋 → 購買，中間經過三個渠道。這筆 1,000 元的營收，誰收？</p><table>
 <thead><tr><th>模型</th><th>分配邏輯</th><th>特性 / 什麼時候用</th></tr></thead>
 <tbody>
 <tr><td><strong>Last-click</strong></td><td>最後點擊拿 100%</td><td>低估品牌宣傳。Google Ads 預設（2023 前）</td></tr>
@@ -611,7 +613,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td><strong>Position-based</strong></td><td>頭 40% + 尾 40% + 中間 20%</td><td>認為「初見」跟「成交」最重要</td></tr>
 <tr><td><strong>Data-driven (DDA)</strong></td><td>用機器學習算每條路徑的貢獻</td><td>GA4 / Google Ads 預設。資料量夠時最精準</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p><strong>GA4 從 2023/7 起全面使用 Data-driven 歸因</strong>。前提是每月要有 300 次以上 conversion + 3,000 次以上 ad-interaction。不夠的話自動 fallback 到 Paid + Organic 的 Last-click。新站就是這個處境。</p></section></section><p data-kind="眉標">(03)</p><h2>平台自報 vs GA4：<em>為什麼差這麼多</em></h2><p>客戶常問：「Meta 跟我說這個月帶 100 單，GA4 只顯示 35 單，哪個真？」兩邊算法根本不同。</p><table>
+</table><section data-kind="重點"><p>ℹ
+<strong>GA4 從 2023/7 起全面使用 Data-driven 歸因</strong>。前提是每月要有 300 次以上 conversion + 3,000 次以上 ad-interaction。不夠的話自動 fallback 到 Paid + Organic 的 Last-click。新站就是這個處境。
+</p></section><p data-kind="眉標">(03)</p><h2>平台自報 vs GA4：<em>為什麼差這麼多</em></h2><p>客戶常問：「Meta 跟我說這個月帶 100 單，GA4 只顯示 35 單，哪個真？」兩邊算法根本不同。</p><table>
 <thead><tr><th>差異來源</th><th>Meta / Google Ads</th><th>GA4</th></tr></thead>
 <tbody>
 <tr><td>歸因窗口</td><td>點擊 7 天 + 瀏覽 1 天（預設可調）</td><td>點擊 30 天（不計 view-through）</td></tr>
@@ -619,7 +623,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td>歸因邏輯</td><td>自家平台 view+click 全拿</td><td>DDA，會分給其他渠道</td></tr>
 <tr><td>模型化轉換</td><td>Modeled（估算 iOS 14.5+ 缺的）</td><td>依真實上報事件</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>調廣告看哪個？</strong>Meta Ads Manager 看相對變化（CPA 有沒有上升、學習期有沒有跑完），絕對數字用 GA4 或 Shopify/WooCommerce 訂單後台對。兩邊都看，才能判斷是真的變好還是 Meta 多搶了功勞。</p></section></section><p data-kind="眉標">(04)</p><h2>預算再分配：<em>從數據推決策</em></h2><p>決策訓練題。某個月數據：</p><table>
+</table><section data-kind="重點"><p>⚠
+<strong>調廣告看哪個？</strong>Meta Ads Manager 看相對變化（CPA 有沒有上升、學習期有沒有跑完），絕對數字用 GA4 或 Shopify/WooCommerce 訂單後台對。兩邊都看，才能判斷是真的變好還是 Meta 多搶了功勞。
+</p></section><p data-kind="眉標">(04)</p><h2>預算再分配：<em>從數據推決策</em></h2><p>決策訓練題。某個月數據：</p><table>
 <thead><tr><th>渠道</th><th>花費</th><th>平台 ROAS</th><th>GA4 DDA ROAS</th></tr></thead>
 <tbody>
 <tr><td>Meta 再行銷</td><td>20 萬</td><td>12.0</td><td>4.5</td></tr>
@@ -628,7 +634,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td>Google PMax</td><td>25 萬</td><td>6.0</td><td>4.2</td></tr>
 <tr><td>SEO / 自然</td><td>0</td><td>—</td><td>3.5（歸功）</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>可能的判讀：</strong>(1) Meta 再行銷平台 ROAS 12 但 GA4 只給 4.5 → 大部分是搶自然流量的功勞，砍 30-50% 不會影響整體；(2) Meta 新客兩邊差不多 → 真的在帶新，可以加碼；(3) 品牌字 18 ROAS 但 GA4 只 6 → 很多本來會直接打網址來的人；砍不砍看競品有沒有搶你品牌字；(4) PMax GA4 歸因 4.2 不錯，但要拆分它是不是真的帶新還是搶再行銷。<strong>關鍵心法：平台 ROAS 高於 GA4 越多 → 搶功勞成分越大</strong>。</p></section></section></main>
+</table><section data-kind="重點"><p>◆
+<strong>可能的判讀：</strong>(1) Meta 再行銷平台 ROAS 12 但 GA4 只給 4.5 → 大部分是搶自然流量的功勞，砍 30-50% 不會影響整體；(2) Meta 新客兩邊差不多 → 真的在帶新，可以加碼；(3) 品牌字 18 ROAS 但 GA4 只 6 → 很多本來會直接打網址來的人；砍不砍看競品有沒有搶你品牌字；(4) PMax GA4 歸因 4.2 不錯，但要拆分它是不是真的帶新還是搶再行銷。<strong>關鍵心法：平台 ROAS 高於 GA4 越多 → 搶功勞成分越大</strong>。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part6/CH6-2.html">← 上一節：WooCommerce：最常踩到的 電商戰場</a><a class="primary" href="../part7/CH7-1.html">下一章：第七章｜分析報表與交付 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="pf"></div></div>

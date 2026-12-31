@@ -613,12 +613,18 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 
   &lt;/a&gt;
 
-&lt;/div&gt;</pre><section data-kind="步驟" data-label="1"><h3>ID (身分證字號)</h3><p>如果標籤上有 <code>id="..."</code> 屬性，這是最精準的追蹤標的，因為 ID 在整個頁面中必須唯一。不過許多頁面編輯器（包含 Spectra）預設不加 ID，而是將自訂名稱放在 <code>class</code> 裡。</p></section><section data-kind="步驟" data-label="2"><h3>Class (制服 / 特徵)</h3><p>我們的練習網站就是這個情況。在 Spectra 的「進階」設定中加入的自訂名稱 <code>promo-btn-01</code>，會出現在<strong>外層 <code>&lt;div&gt;</code></strong> 的 class 裡——但注意：這只是「識別這個按鈕區塊的標籤」，不代表使用者點擊時 GTM 記錄的就是這一層。</p></section><section data-kind="步驟" data-label="3"><h3>用 GTM 預覽模式確認點擊層</h3><p>進入 GTM 預覽模式後，點擊一次按鈕。在 Tag Assistant 左側點擊「Click」事件，切換到「Variables」分頁，找到 <strong>Click Element</strong> 這一列，看它顯示的是哪個標籤與 class——那個才是你之後要填入選擇器的依據。如果 Click Element 顯示的是 <code>&lt;a class="uagb-buttons-repeater..."&gt;</code>，代表你需要把 <code>&lt;a&gt;</code> 那層也寫進去。</p></section><p data-kind="眉標">(03)</p><h2>如何寫成 <em>CSS 選擇器</em>？</h2><p>在 GTM 裡，如果我們想告訴系統「我要抓有這個特徵的東西」，我們必須用 CSS 選擇器（CSS Selector）的語法來寫。規則超級簡單：</p><section data-kind="重點"><section data-kind="重點"><p>★</p></section><section data-kind="重點"><p><strong>記住這三個寫法：</strong><br/>
+&lt;/div&gt;</pre><section data-kind="步驟" data-label="1"><h3>ID (身分證字號)</h3><p>如果標籤上有 <code>id="..."</code> 屬性，這是最精準的追蹤標的，因為 ID 在整個頁面中必須唯一。不過許多頁面編輯器（包含 Spectra）預設不加 ID，而是將自訂名稱放在 <code>class</code> 裡。</p></section><section data-kind="步驟" data-label="2"><h3>Class (制服 / 特徵)</h3><p>我們的練習網站就是這個情況。在 Spectra 的「進階」設定中加入的自訂名稱 <code>promo-btn-01</code>，會出現在<strong>外層 <code>&lt;div&gt;</code></strong> 的 class 裡——但注意：這只是「識別這個按鈕區塊的標籤」，不代表使用者點擊時 GTM 記錄的就是這一層。</p></section><section data-kind="步驟" data-label="3"><h3>用 GTM 預覽模式確認點擊層</h3><p>進入 GTM 預覽模式後，點擊一次按鈕。在 Tag Assistant 左側點擊「Click」事件，切換到「Variables」分頁，找到 <strong>Click Element</strong> 這一列，看它顯示的是哪個標籤與 class——那個才是你之後要填入選擇器的依據。如果 Click Element 顯示的是 <code>&lt;a class="uagb-buttons-repeater..."&gt;</code>，代表你需要把 <code>&lt;a&gt;</code> 那層也寫進去。</p></section><p data-kind="眉標">(03)</p><h2>如何寫成 <em>CSS 選擇器</em>？</h2><p>在 GTM 裡，如果我們想告訴系統「我要抓有這個特徵的東西」，我們必須用 CSS 選擇器（CSS Selector）的語法來寫。規則超級簡單：</p><section data-kind="重點"><p>★
+
+<strong>記住這三個寫法：</strong><br/>
         1. 如果是 <strong>ID</strong>，前面加井字號 <code>#</code>。例如：#main-cta<br/>
         2. 如果是 <strong>Class</strong>，前面加小點 <code>.</code>。例如：.promo-btn-01<br/>
         3. 如果點擊層在<strong>外層元素的內部</strong>，用空格串接兩層。例如：.promo-btn-01 a.uagb-buttons-repeater（意思是「在 .promo-btn-01 裡面、帶有 uagb-buttons-repeater class 的 &lt;a&gt;」）
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>✓</p></section><section data-kind="重點"><p><strong>實際填寫前先用 GTM Preview 確認：</strong>看 Click Element 顯示的是哪一層，選擇器就寫到那一層為止。外層 class 只是幫你「定位」這個按鈕區塊，真正要比對的是使用者手指碰到的那個元素。
-      </p></section></section><p>把 GTM 預覽模式確認過的選擇器記錄下來，下一節我們要把它填入觸發條件。</p></main>
+      
+</p></section><section data-kind="重點"><p>✓
+
+<strong>實際填寫前先用 GTM Preview 確認：</strong>看 Click Element 顯示的是哪一層，選擇器就寫到那一層為止。外層 class 只是幫你「定位」這個按鈕區塊，真正要比對的是使用者手指碰到的那個元素。
+      
+</p></section><p>把 GTM 預覽模式確認過的選擇器記錄下來，下一節我們要把它填入觸發條件。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part2/CH2-1.html">← 上一節：第一張代碼：全站頁面瀏覽與 GA4 設定</a><a class="primary" href="../part2/CH2-3.html">下一節：互動追蹤：精準捕捉按鈕點擊事件 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="progressFill"></div></div>

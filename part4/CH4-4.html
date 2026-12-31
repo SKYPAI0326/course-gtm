@@ -602,8 +602,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td>Basic</td><td>同意前</td><td>Tag 根本不載入（保守版）</td></tr>
 <tr><td>Basic</td><td>同意後</td><td>載入後開始追蹤</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p><strong>v1 vs v2 差別：</strong>v2 增加 ad_user_data 與 ad_personalization 兩個同意旗標，廣告再行銷清單必須在這兩個旗標都為 granted 時才累積。2024 年 3 月後 EEA 流量強制 v2。
-      </p></section></section><p data-kind="眉標">(02)</p><h2>GTM 設定<em>三步曲</em></h2><p><strong>步驟 1：</strong>容器設定 → 開啟 Consent Overview（管理員 → 容器設定 → 啟用同意設定覆寫）。這會讓每個 Tag 都多出一個「Consent Settings」分頁。
+</table><section data-kind="重點"><p>ℹ
+
+<strong>v1 vs v2 差別：</strong>v2 增加 ad_user_data 與 ad_personalization 兩個同意旗標，廣告再行銷清單必須在這兩個旗標都為 granted 時才累積。2024 年 3 月後 EEA 流量強制 v2。
+      
+</p></section><p data-kind="眉標">(02)</p><h2>GTM 設定<em>三步曲</em></h2><p><strong>步驟 1：</strong>容器設定 → 開啟 Consent Overview（管理員 → 容器設定 → 啟用同意設定覆寫）。這會讓每個 Tag 都多出一個「Consent Settings」分頁。
 <strong>步驟 2：</strong>建一個 Custom HTML Tag，類型「Consent Initialization」，在容器其他 Tag 之前先跑：
 </p><pre data-kind="複製">&lt;script&gt;
 window.dataLayer = window.dataLayer || [];
@@ -642,9 +645,15 @@ analytics_storage: 'denied',
 <li>Meta Pixel → ad_storage（GTM 沒直接整合 Meta，要在 Custom HTML 裡自己判斷 dataLayer 中 consent 狀態）</li>
 </ul>
 </li>
-</ul><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>常見漏洞：</strong>只在 GA4/Google Ads Tag 設 consent，忘了在 Meta Pixel 的 Custom HTML 也要檢查。拒絕的用戶照樣被 Pixel 抓，直接違反 GDPR —— 最高罰全球營業額 4%。做跨境生意請嚴格。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>台灣內需業主怎麼辦？</strong>目前台灣個資法沒有明確規範 cookie 同意，理論上不裝也沒事。但 <strong>2024/Q4 個資會草案</strong>已提議引入類似 GDPR 的 cookie consent 條款。提前做比較保險，且政府案招標規格書越來越常寫「需支援 Consent Mode v2」。
-      </p></section></section></main>
+</ul><section data-kind="重點"><p>⚠
+
+<strong>常見漏洞：</strong>只在 GA4/Google Ads Tag 設 consent，忘了在 Meta Pixel 的 Custom HTML 也要檢查。拒絕的用戶照樣被 Pixel 抓，直接違反 GDPR —— 最高罰全球營業額 4%。做跨境生意請嚴格。
+      
+</p></section><section data-kind="重點"><p>◆
+
+<strong>台灣內需業主怎麼辦？</strong>目前台灣個資法沒有明確規範 cookie 同意，理論上不裝也沒事。但 <strong>2024/Q4 個資會草案</strong>已提議引入類似 GDPR 的 cookie consent 條款。提前做比較保險，且政府案招標規格書越來越常寫「需支援 Consent Mode v2」。
+      
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part4/CH4-3.html">← 上一節：確保萬無一失：預覽模式與版本發布守則</a><a class="primary" href="../part4/CH4-5.html">下一節：Debug 全流程：五層工具 交叉比對 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="pf"></div></div>

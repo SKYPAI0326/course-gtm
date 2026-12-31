@@ -600,25 +600,37 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div>建立「僅限連結」的觸發條件</div>
 <div class="outcome-item"><div class="outcome-dot"></div>掌握排除自家網址的過濾技巧（追蹤導外）</div>
 <div class="outcome-item"><div class="outcome-dot"></div>運用 `tel:` 特徵追蹤手機撥打電話行為</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>追蹤<em>外部連結</em> (Outbound Click)</h2><p>如果你的網站有很多導購連結或是社群媒體連結，追蹤這些點擊能幫你評估：哪些外部渠道最受歡迎？</p><section data-kind="步驟" data-label="1"><h3>建立「僅限連結」觸發條件</h3><p>新增觸發條件，類型選擇 <strong>「點擊 - 僅限連結 (Just Links)」</strong>。預設是「所有點擊」，將它改為「<strong>部分點擊 (Some Clicks)</strong>」，畫面出現條件列後點擊「<strong>新增條件</strong>」。</p></section><section data-kind="步驟" data-label="2"><h3>設定過濾邏輯</h3><p>左側下拉選擇 <strong>Click URL</strong>，中間條件選擇 <strong>「不包含 (doesn't contain)」</strong>，右側填入你的本機網站網域（例如：localwp.me）。</p></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>為什麼用「不包含」？</strong><br/>
+</div></figure><p data-kind="眉標">(01)</p><h2>追蹤<em>外部連結</em> (Outbound Click)</h2><p>如果你的網站有很多導購連結或是社群媒體連結，追蹤這些點擊能幫你評估：哪些外部渠道最受歡迎？</p><section data-kind="步驟" data-label="1"><h3>建立「僅限連結」觸發條件</h3><p>新增觸發條件，類型選擇 <strong>「點擊 - 僅限連結 (Just Links)」</strong>。預設是「所有點擊」，將它改為「<strong>部分點擊 (Some Clicks)</strong>」，畫面出現條件列後點擊「<strong>新增條件</strong>」。</p></section><section data-kind="步驟" data-label="2"><h3>設定過濾邏輯</h3><p>左側下拉選擇 <strong>Click URL</strong>，中間條件選擇 <strong>「不包含 (doesn't contain)」</strong>，右側填入你的本機網站網域（例如：localwp.me）。</p></section><section data-kind="重點"><p>💡
+
+<strong>為什麼用「不包含」？</strong><br/>
         因為只要點擊的連結網址裡沒有出現你自家的網域名稱，就代表這個連結是通往外部的。這是一個非常聰明且省力、能一次抓到所有外部連結的設定方式。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p><strong>GTM 條件邏輯速查：何時用哪個？</strong><br/><br/>
+      
+</p></section><section data-kind="重點"><p>ℹ
+
+<strong>GTM 條件邏輯速查：何時用哪個？</strong><br/><br/>
 <strong>包含 (contains)</strong>：URL 或文字中某個片段存在時。例：Click URL 包含 facebook.com<br/>
 <strong>不包含 (doesn't contain)</strong>：排除特定片段。例：排除自家網域<br/>
 <strong>等於 (equals)</strong>：完整字串完全一致時。例：Page Path 等於 /thank-you<br/>
 <strong>開頭為 (starts with)</strong>：URL 或值的開頭固定時。例：Click URL 開頭為 tel:<br/>
 <strong>符合 CSS 選擇器 (matches CSS selector)</strong>：比對 HTML 元素的 class 或 id。例：Click Element 符合 .promo-btn a<br/><br/>
 <strong>外部連結 + 電話各建一個觸發條件</strong>，再各自對應一個 GA4 事件代碼，不要合併在同一個觸發條件裡，這樣事件命名才能清楚區分。
-      </p></section></section><p data-kind="眉標">(02)</p><h2>追蹤<em>撥打電話</em> (Click to Call)</h2><p>很多服務型網站會在頁首放上電話號碼，並加上 href="tel:0912..." 的連結，讓手機用戶點擊就能直接撥打。這也是一個非常高價值的轉換動作。</p><section data-kind="步驟" data-label="1"><h3>建立電話觸發條件</h3><p>一樣選擇 <strong>「點擊 - 僅限連結 (Just Links)」</strong>，預設改為「部分點擊」後點擊「<strong>新增條件</strong>」。</p></section><section data-kind="步驟" data-label="2"><h3>鎖定 <code>tel:</code> 特徵</h3><p>左側下拉選擇 <strong>Click URL</strong>，中間條件選擇 <strong>「開頭為 (starts with)」</strong>，右側填入 <strong>tel:</strong>。儲存！</p></section><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p><strong>發送事件的建議：</strong><br/>
+      
+</p></section><p data-kind="眉標">(02)</p><h2>追蹤<em>撥打電話</em> (Click to Call)</h2><p>很多服務型網站會在頁首放上電話號碼，並加上 href="tel:0912..." 的連結，讓手機用戶點擊就能直接撥打。這也是一個非常高價值的轉換動作。</p><section data-kind="步驟" data-label="1"><h3>建立電話觸發條件</h3><p>一樣選擇 <strong>「點擊 - 僅限連結 (Just Links)」</strong>，預設改為「部分點擊」後點擊「<strong>新增條件</strong>」。</p></section><section data-kind="步驟" data-label="2"><h3>鎖定 <code>tel:</code> 特徵</h3><p>左側下拉選擇 <strong>Click URL</strong>，中間條件選擇 <strong>「開頭為 (starts with)」</strong>，右側填入 <strong>tel:</strong>。儲存！</p></section><section data-kind="重點"><p>ℹ
+
+<strong>發送事件的建議：</strong><br/>
         在建立對應的 GA4 事件代碼時，建議將事件名稱取為 click_phone_number。你也可以新增一個參數 phone_number，並帶入 <strong>{{Click URL}}</strong> 變數，這樣 GA4 就能紀錄使用者撥打的號碼（值會包含 tel: 前綴，例如 tel:+886912345678，屬正常現象）。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>讓參數出現在 GA4 報表的必要步驟：自訂維度</strong><br/>
+      
+</p></section><section data-kind="重點"><p>💡
+
+<strong>讓參數出現在 GA4 報表的必要步驟：自訂維度</strong><br/>
         GTM 送出的事件參數，GA4 不會自動開放在報表中查詢。你必須手動登錄，才能在「探索」報表裡將 phone_number 當作維度使用：<br/><br/>
         GA4 → 管理 → 自訂定義 → 建立自訂維度<br/>
         ・維度名稱：phone_number（自訂顯示名稱）<br/>
         ・範圍：事件<br/>
         ・事件參數：phone_number（須與 GTM 參數名稱完全一致）<br/><br/>
         儲存後約 24 小時，資料才會開始在報表中可見。若要立即確認參數值是否正確傳送，可使用 GA4 → 管理 → <strong>DebugView</strong>，GTM 預覽模式下的事件會即時顯示在此，包含所有參數內容。
-      </p></section></section></main>
+      
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part3/CH3-1.html">← 上一節：獲取名單：追蹤表單送出與元素可見度</a><a class="primary" href="../part3/CH3-3.html">下一節：評估閱讀品質：追蹤網頁捲動深度 (Scroll Depth) →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="progressFill"></div></div>

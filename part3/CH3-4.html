@@ -597,9 +597,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div>寫出符合 GA4 推薦格式的 <span class="inline-code">dataLayer.push</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div>在 GTM 建立對應的 Custom Event 觸發條件 + Data Layer Variable</div>
 <div class="outcome-item"><div class="outcome-dot"></div>排除 SPA route 切換抓不到 page_view 的經典問題</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>什麼時候<em>非用 dataLayer.push 不可</em></h2><p>GTM 內建觸發條件（Click、Form Submit、Element Visibility）解決得了 80% 場景，但以下情境它幫不了你：</p><section data-kind="步驟" data-label="1"><h3>SPA 路由切換</h3><p>：React/Vue 用 history.pushState 切頁，瀏覽器不重載，GTM 的 Page View 觸發不會再開槍</p><li><strong>AJAX 表單送出</strong>：表單用 fetch/XHR 送出，沒有 form submit 事件，GTM Form Submit 觸發抓不到</li><li><strong>第三方結帳回跳</strong>：綠界 / TapPay / Stripe 結帳完跳回 thank-you 頁，但訂單細節要從前端變數拿</li><li><strong>動態載入內容</strong>：無限捲動載入的文章、彈窗開啟、影片章節切換</li></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>
+</div></figure><p data-kind="眉標">(01)</p><h2>什麼時候<em>非用 dataLayer.push 不可</em></h2><p>GTM 內建觸發條件（Click、Form Submit、Element Visibility）解決得了 80% 場景，但以下情境它幫不了你：</p><section data-kind="步驟" data-label="1"><h3>SPA 路由切換</h3><p>：React/Vue 用 history.pushState 切頁，瀏覽器不重載，GTM 的 Page View 觸發不會再開槍</p><li><strong>AJAX 表單送出</strong>：表單用 fetch/XHR 送出，沒有 form submit 事件，GTM Form Submit 觸發抓不到</li><li><strong>第三方結帳回跳</strong>：綠界 / TapPay / Stripe 結帳完跳回 thank-you 頁，但訂單細節要從前端變數拿</li><li><strong>動態載入內容</strong>：無限捲動載入的文章、彈窗開啟、影片章節切換</li></section><section data-kind="重點"><p>💡
+
         共通特徵：<strong>DOM 上沒有對應的「自然」事件可以監聽</strong>。解法是讓前端工程師在事件發生的那一刻，主動 push 一筆資料到 GTM 的資料層。
-      </p></section></section><p data-kind="眉標">(02)</p><h2>dataLayer.push 的<em>標準結構</em></h2><p>GTM 會監聽全域變數 window.dataLayer，任何人 push 進去的物件，GTM 都能讀到。GA4 推薦的格式長這樣：</p><pre data-kind="複製">// 前端工程師在事件發生時呼叫
+      
+</p></section><p data-kind="眉標">(02)</p><h2>dataLayer.push 的<em>標準結構</em></h2><p>GTM 會監聽全域變數 window.dataLayer，任何人 push 進去的物件，GTM 都能讀到。GA4 推薦的格式長這樣：</p><pre data-kind="複製">// 前端工程師在事件發生時呼叫
 window.dataLayer = window.dataLayer || [];
 window.dataLayer.push({
   event: 'generate_lead',  // 事件名（對應 GTM 觸發條件）
@@ -607,10 +609,15 @@ form_id: 'contact_main',
   form_location: 'footer',
   value: 1,
   currency: 'TWD'
-});</pre><p>三個要件：<strong>① event 鍵必填</strong>（GTM 用這個辨識）、<strong>② 其他鍵是自訂參數</strong>（給 GA4 report 用）、<strong>③ 參數命名遵守 1.4 的字典</strong>。</p><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>順序超重要：</strong>如果前端在 GTM 容器碼載入「之前」就 push，資料會遺失。SPA 場景通常把 dataLayer = [] 的初始化放在 &lt;head&gt; 最上方，早於 GTM snippet。
-      </p></section></section><p data-kind="眉標">(03)</p><h2>GTM 端<em>三步接球</em></h2><p>前端 push 出來後，GTM 裡需要配三個元件：</p><section data-kind="步驟" data-label="2"><h3>建立 Data Layer Variable</h3><p>：變數類型選「資料層變數」，名稱填 form_id。之後在 GTM 裡可以用 {{DLV - form_id}} 引用</p><li><strong>建立 Custom Event 觸發條件</strong>：觸發類型選「自訂事件」，事件名稱填 generate_lead（與 dataLayer.push 的 event 值一字不差）</li><li><strong>建立 GA4 Event Tag</strong>：Event Name 填 generate_lead，Parameters 加入 form_id = {{DLV - form_id}}，觸發器掛上剛建好的 Custom Event</li></section><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p>
+});</pre><p>三個要件：<strong>① event 鍵必填</strong>（GTM 用這個辨識）、<strong>② 其他鍵是自訂參數</strong>（給 GA4 report 用）、<strong>③ 參數命名遵守 1.4 的字典</strong>。</p><section data-kind="重點"><p>⚠
+
+<strong>順序超重要：</strong>如果前端在 GTM 容器碼載入「之前」就 push，資料會遺失。SPA 場景通常把 dataLayer = [] 的初始化放在 &lt;head&gt; 最上方，早於 GTM snippet。
+      
+</p></section><p data-kind="眉標">(03)</p><h2>GTM 端<em>三步接球</em></h2><p>前端 push 出來後，GTM 裡需要配三個元件：</p><section data-kind="步驟" data-label="2"><h3>建立 Data Layer Variable</h3><p>：變數類型選「資料層變數」，名稱填 form_id。之後在 GTM 裡可以用 {{DLV - form_id}} 引用</p><li><strong>建立 Custom Event 觸發條件</strong>：觸發類型選「自訂事件」，事件名稱填 generate_lead（與 dataLayer.push 的 event 值一字不差）</li><li><strong>建立 GA4 Event Tag</strong>：Event Name 填 generate_lead，Parameters 加入 form_id = {{DLV - form_id}}，觸發器掛上剛建好的 Custom Event</li></section><section data-kind="重點"><p>ℹ
+
         驗證：打開 GTM 預覽模式 → 操作前端 → 在 Preview 面板左側應該看到 generate_lead 事件出現，右側 Data Layer 面板能看到你 push 的所有欄位。看不到就是前端沒 push 成功，先去 Console 跑 dataLayer 檢查。
-      </p></section></section><p data-kind="眉標">(04)</p><h2>SPA 經典坑：<em>page_view 只開一次</em></h2><p>React/Vue 站最常見 bug：用戶從首頁點到商品頁，網址變了、內容變了，但 GA4 只記錄到一次 page_view。原因：GTM 的 Page View 觸發條件綁在瀏覽器 DOMContentLoaded，SPA 只觸發一次。</p><p>解法：攔截 history.pushState，每次路由切換時 push 一筆虛擬 page_view：</p><pre data-kind="複製">// 放在 Vue Router / React Router 的 afterEach hook
+      
+</p></section><p data-kind="眉標">(04)</p><h2>SPA 經典坑：<em>page_view 只開一次</em></h2><p>React/Vue 站最常見 bug：用戶從首頁點到商品頁，網址變了、內容變了，但 GA4 只記錄到一次 page_view。原因：GTM 的 Page View 觸發條件綁在瀏覽器 DOMContentLoaded，SPA 只觸發一次。</p><p>解法：攔截 history.pushState，每次路由切換時 push 一筆虛擬 page_view：</p><pre data-kind="複製">// 放在 Vue Router / React Router 的 afterEach hook
 router.afterEach((to) =&gt; {
   window.dataLayer.push({
     event: 'virtual_page_view',

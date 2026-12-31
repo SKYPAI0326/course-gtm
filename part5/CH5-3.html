@@ -610,11 +610,19 @@ Conversion Value: {{DLV - value}}
 Order ID:         {{DLV - transaction_id}} ← 這個超重要，下面解釋
 Currency Code:    TWD
 
-觸發：Custom Event = purchase</pre><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>Order ID 是去重神器。</strong>如果用戶刷新 thank-you 頁，purchase 事件會再開一次槍。帶 Order ID 的話 Google Ads 看到相同 ID 會自動去重，不會重複計算轉換。不帶的話你的 ROAS 會虛胖，廣告團隊出價會失焦。
-      </p></section></section><p data-kind="眉標">(03)</p><h2>Enhanced Conversions：<em>把漏的補回來</em></h2><p>Enhanced Conversions 的邏輯跟 Meta CAPI 一樣：把用戶的 hash 過的 email / phone 一起送給 Google，Google 拿去比對登入過的 Google 帳號，把原本因 iOS/Safari 丟失的歸因找回來。</p><p><strong>GTM 設定：</strong></p><section data-kind="步驟" data-label="2"><h3>打開剛建好的 Google Ads Conversion Tracking Tag</h3><li>勾選「加強型轉換」→「提供加強型轉換資料」→「代碼中的手動設定」</li><li>為每個欄位指定 dataLayer 變數：email → {{DLV - user_data.email}}、phone_number → {{DLV - user_data.phone}} 等</li><li>Google Ads 後台 → 轉換動作 → 診斷，確認「加強型轉換」狀態為「記錄中」且比對率 &gt; 70%</li></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>
+觸發：Custom Event = purchase</pre><section data-kind="重點"><p>◆
+
+<strong>Order ID 是去重神器。</strong>如果用戶刷新 thank-you 頁，purchase 事件會再開一次槍。帶 Order ID 的話 Google Ads 看到相同 ID 會自動去重，不會重複計算轉換。不帶的話你的 ROAS 會虛胖，廣告團隊出價會失焦。
+      
+</p></section><p data-kind="眉標">(03)</p><h2>Enhanced Conversions：<em>把漏的補回來</em></h2><p>Enhanced Conversions 的邏輯跟 Meta CAPI 一樣：把用戶的 hash 過的 email / phone 一起送給 Google，Google 拿去比對登入過的 Google 帳號，把原本因 iOS/Safari 丟失的歸因找回來。</p><p><strong>GTM 設定：</strong></p><section data-kind="步驟" data-label="2"><h3>打開剛建好的 Google Ads Conversion Tracking Tag</h3><li>勾選「加強型轉換」→「提供加強型轉換資料」→「代碼中的手動設定」</li><li>為每個欄位指定 dataLayer 變數：email → {{DLV - user_data.email}}、phone_number → {{DLV - user_data.phone}} 等</li><li>Google Ads 後台 → 轉換動作 → 診斷，確認「加強型轉換」狀態為「記錄中」且比對率 &gt; 70%</li></section><section data-kind="重點"><p>💡
+
         GTM 會<strong>自動幫你 hash</strong>，你不用在前端做 SHA-256。但你要確保送進去的是「已經 normalize 過」的格式（email 小寫去空白，電話 E.164）。
-      </p></section></section><p data-kind="眉標">(04)</p><h2>智慧出價的<em>數據量門檻</em></h2><p>有一件業主常不知道的事：Google Ads 的智慧出價（Target CPA / Maximize Conversions / tROAS）需要歷史資料。</p><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>官方建議門檻：</strong>近 30 天 ≥ 30 筆轉換，智慧出價才能發揮。新電商剛開跑只有 5 筆/月？先用「微轉換」（加入購物車、瀏覽商品 60 秒）當訓練資料，讓演算法有東西學；等 Purchase 量足夠，再切換主要轉換目標。
-      </p></section></section><p>這也是為什麼事件規劃要分「主要轉換」跟「次要轉換」—— 不是全部都要拿去餵演算法。CH1-3 的規劃表就是在幫你想清楚這件事。</p></main>
+      
+</p></section><p data-kind="眉標">(04)</p><h2>智慧出價的<em>數據量門檻</em></h2><p>有一件業主常不知道的事：Google Ads 的智慧出價（Target CPA / Maximize Conversions / tROAS）需要歷史資料。</p><section data-kind="重點"><p>⚠
+
+<strong>官方建議門檻：</strong>近 30 天 ≥ 30 筆轉換，智慧出價才能發揮。新電商剛開跑只有 5 筆/月？先用「微轉換」（加入購物車、瀏覽商品 60 秒）當訓練資料，讓演算法有東西學；等 Purchase 量足夠，再切換主要轉換目標。
+      
+</p></section><p>這也是為什麼事件規劃要分「主要轉換」跟「次要轉換」—— 不是全部都要拿去餵演算法。CH1-3 的規劃表就是在幫你想清楚這件事。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part5/CH5-2.html">← 上一節：Meta CAPI：把 漏掉的轉換 從伺服器補回來</a><a class="primary" href="../part5/CH5-4.html">下一節：LINE LAP + TikTok Pixel：兩個在地戰場 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="pf"></div></div>

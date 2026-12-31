@@ -608,9 +608,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div>寫出符合 GA4 規範的 <span class="inline-code">snake_case</span> 事件名</div>
 <div class="outcome-item"><div class="outcome-dot"></div>建立 UTM 五參數的填寫 SOP，避免 source / medium 亂寫</div>
 <div class="outcome-item"><div class="outcome-dot"></div>帶走一份可以丟給團隊共用的「命名字典」Notion 範本</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>為什麼命名<em>不能隨便</em></h2><p>GA4 裡同一個「按鈕點擊」，可以有 8 種錯誤寫法：</p><p data-kind="範例">❌ 地獄級混亂<br/>ButtonClick<br/>button_click<br/>button-click<br/>Button Click<br/>按鈕點擊<br/>btnClick_v2<br/>click_button<br/>CLICK_BTN</p><p data-kind="範例">✦ 正確解<br/>click_cta<br/>（只有一種）</p><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p>
+</div></figure><p data-kind="眉標">(01)</p><h2>為什麼命名<em>不能隨便</em></h2><p>GA4 裡同一個「按鈕點擊」，可以有 8 種錯誤寫法：</p><p data-kind="範例">❌ 地獄級混亂<br/>ButtonClick<br/>button_click<br/>button-click<br/>Button Click<br/>按鈕點擊<br/>btnClick_v2<br/>click_button<br/>CLICK_BTN</p><p data-kind="範例">✦ 正確解<br/>click_cta<br/>（只有一種）</p><section data-kind="重點"><p>⚠
+
         GA4 <strong>event_name 區分大小寫</strong>，Purchase 跟 purchase 是兩個不同事件。一旦搞混，你在 Looker Studio 做一個「購買數」的 card，就要 union 兩次 —— 而且永遠會有人繼續埋錯的那一個。
-      </p></section></section><p data-kind="眉標">(02)</p><h2>事件命名<em>五條鐵律</em></h2><table>
+      
+</p></section><p data-kind="眉標">(02)</p><h2>事件命名<em>五條鐵律</em></h2><table>
 <thead>
 <tr><th>規則</th><th>範例</th></tr>
 </thead>
@@ -636,8 +638,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <td>✓ click_cta + param: cta_label="訂閱電子報"<br/>✗ click_cta_訂閱電子報</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>為什麼規則 ⑤ 這麼重要？</strong>如果你把 CTA 文字塞進事件名，每出一個新按鈕就會有新事件 —— 半年後 GA4 會有 200 個 click_cta_xxx，但你根本沒法比較哪個 CTA 效果好。正確做法是統一事件名為 click_cta，把按鈕文字放進參數，之後用 GA4 Exploration 按參數分組看。
-      </p></section></section><p data-kind="眉標">(03)</p><h2>專案標準<em>事件字典</em></h2><p>以下是一份你可以直接複製到 Notion / Sheet 的字典，15 個事件涵蓋 95% 商業情境：</p><table>
+</table><section data-kind="重點"><p>💡
+
+<strong>為什麼規則 ⑤ 這麼重要？</strong>如果你把 CTA 文字塞進事件名，每出一個新按鈕就會有新事件 —— 半年後 GA4 會有 200 個 click_cta_xxx，但你根本沒法比較哪個 CTA 效果好。正確做法是統一事件名為 click_cta，把按鈕文字放進參數，之後用 GA4 Exploration 按參數分組看。
+      
+</p></section><p data-kind="眉標">(03)</p><h2>專案標準<em>事件字典</em></h2><p>以下是一份你可以直接複製到 Notion / Sheet 的字典，15 個事件涵蓋 95% 商業情境：</p><table>
 <thead>
 <tr><th>事件名</th><th>觸發</th><th>關鍵參數</th></tr>
 </thead>
@@ -669,10 +674,16 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <tr><td>utm_content</td><td>素材/版位</td><td>banner_a / story_v1 / carousel_3（區分 A/B test）</td></tr>
 <tr><td>utm_term</td><td>關鍵字（Google Ads）</td><td>通常自動填，手動不用碰</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>硬規則：</strong>全部小寫、不用空格、不用中文、不用底線以外的符號。<br/>
+</table><section data-kind="重點"><p>◆
+
+<strong>硬規則：</strong>全部小寫、不用空格、不用中文、不用底線以外的符號。<br/>
 <strong>建議工具：</strong>用 ga-dev-tools.google/ga4/campaign-url-builder 產生，或自己做一份 Google Sheet 下拉選單版 UTM 產生器，強制團隊只能選，不能自由輸入。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>絕不要在站內連結加 UTM。</strong>使用者從你的首頁點到商品頁，如果商品頁連結帶了 UTM，GA4 會重新計算 session，把原本的來源蓋掉 —— 你會看到所有轉換都來自「站內連結」，廣告歸因整個爆炸。
-      </p></section></section><p data-kind="眉標">(05)</p><h2>Case：<em>一個 FB 廣告連結</em>該怎麼寫</h2><p>情境：FitGym 健身房 2026 年第二季夏日促銷，FB 動態廣告，素材是「教練 A 開箱影片」版本 1。完整 URL：</p><pre data-kind="複製">https://fitgym.com.tw/trial
+      
+</p></section><section data-kind="重點"><p>⚠
+
+<strong>絕不要在站內連結加 UTM。</strong>使用者從你的首頁點到商品頁，如果商品頁連結帶了 UTM，GA4 會重新計算 session，把原本的來源蓋掉 —— 你會看到所有轉換都來自「站內連結」，廣告歸因整個爆炸。
+      
+</p></section><p data-kind="眉標">(05)</p><h2>Case：<em>一個 FB 廣告連結</em>該怎麼寫</h2><p>情境：FitGym 健身房 2026 年第二季夏日促銷，FB 動態廣告，素材是「教練 A 開箱影片」版本 1。完整 URL：</p><pre data-kind="複製">https://fitgym.com.tw/trial
 ?utm_source=facebook
 &amp;utm_medium=cpc
 &amp;utm_campaign=2026q2_summer_trial

@@ -598,11 +598,17 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div>在 GTM 中建立「Google 代碼 (Google Tag)」</div>
 <div class="outcome-item"><div class="outcome-dot"></div>完成第一個「All Pages」觸發設定</div>
 <div class="outcome-item"><div class="outcome-dot"></div>在 GTM 預覽模式中確認代碼已成功啟動</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>為什麼要追蹤<em>頁面瀏覽</em>？</h2><p>「頁面瀏覽 (Page View)」是所有追蹤的基礎。如果連使用者看了哪些頁面都不知道，就更別提後續的點擊、轉化或購買分析了。</p><p>在 GTM 中，我們只需設定一次「Google 代碼」，它就會自動涵蓋全站的所有頁面，並作為日後所有 GA4 事件的設定基礎。</p><p data-kind="眉標">(02)</p><h2>開始設定：<em>建立 Google 代碼</em></h2><p>請依照以下步驟，在 GTM 後台完成設定：</p><section data-kind="步驟" data-label="1"><h3>新增代碼</h3><p>點擊左側選單的「代碼 (Tags)」，然後點擊右上角的「新增 (New)」。將代碼命名為 <strong>「GA4 - 設定 - 全站瀏覽」</strong>。</p></section><section data-kind="步驟" data-label="2"><h3>代碼設定</h3><p>點擊「代碼設定」，選擇 <strong>「Google 代碼 (Google Tag)」</strong>。在「<strong>代碼 ID</strong>」欄位中填入你從 GA4 後台取得的評估 ID（格式如：G-XXXXXXXX）。GA4 後台稱此為「評估 ID」，GTM 介面稱為「代碼 ID」，兩者指的是同一組 G- 開頭的代碼。</p></section><section data-kind="步驟" data-label="3"><h3>觸發條件</h3><p>點擊下方的「觸發條件」。因為我們要追蹤全站，所以直接選擇系統內建的 <strong>「All Pages (所有網頁瀏覽)」</strong>，然後點擊右上角的「儲存」。</p></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>這個代碼建好之後，評估 ID 就只需要輸入這一次。</strong><br/>
+</div></figure><p data-kind="眉標">(01)</p><h2>為什麼要追蹤<em>頁面瀏覽</em>？</h2><p>「頁面瀏覽 (Page View)」是所有追蹤的基礎。如果連使用者看了哪些頁面都不知道，就更別提後續的點擊、轉化或購買分析了。</p><p>在 GTM 中，我們只需設定一次「Google 代碼」，它就會自動涵蓋全站的所有頁面，並作為日後所有 GA4 事件的設定基礎。</p><p data-kind="眉標">(02)</p><h2>開始設定：<em>建立 Google 代碼</em></h2><p>請依照以下步驟，在 GTM 後台完成設定：</p><section data-kind="步驟" data-label="1"><h3>新增代碼</h3><p>點擊左側選單的「代碼 (Tags)」，然後點擊右上角的「新增 (New)」。將代碼命名為 <strong>「GA4 - 設定 - 全站瀏覽」</strong>。</p></section><section data-kind="步驟" data-label="2"><h3>代碼設定</h3><p>點擊「代碼設定」，選擇 <strong>「Google 代碼 (Google Tag)」</strong>。在「<strong>代碼 ID</strong>」欄位中填入你從 GA4 後台取得的評估 ID（格式如：G-XXXXXXXX）。GA4 後台稱此為「評估 ID」，GTM 介面稱為「代碼 ID」，兩者指的是同一組 G- 開頭的代碼。</p></section><section data-kind="步驟" data-label="3"><h3>觸發條件</h3><p>點擊下方的「觸發條件」。因為我們要追蹤全站，所以直接選擇系統內建的 <strong>「All Pages (所有網頁瀏覽)」</strong>，然後點擊右上角的「儲存」。</p></section><section data-kind="重點"><p>💡
+
+<strong>這個代碼建好之後，評估 ID 就只需要輸入這一次。</strong><br/>
         之後每次在 GTM 建立「GA4 事件」代碼時，評估 ID 欄位只要點旁邊的選取鈕，選擇這個 Google 代碼就好，GTM 會自動繼承 ID 設定，不需要重複貼上 G-XXXXXXXX。
-      </p></section></section><p data-kind="眉標">(03)</p><h2>預覽：<em>確認代碼有運作嗎？</em></h2><p>完成設定後，我們要立刻測試，確保這張重要的地基代碼真的有打出去。</p><section data-kind="重點"><section data-kind="重點"><p>🔍</p></section><section data-kind="重點"><p><strong>測試步驟：</strong>點擊 GTM 頂部的「預覽 (Preview)」。在彈出視窗輸入測試網址並連線後，回到 Tag Assistant 畫面。<br/><br/>
+      
+</p></section><p data-kind="眉標">(03)</p><h2>預覽：<em>確認代碼有運作嗎？</em></h2><p>完成設定後，我們要立刻測試，確保這張重要的地基代碼真的有打出去。</p><section data-kind="重點"><p>🔍
+
+<strong>測試步驟：</strong>點擊 GTM 頂部的「預覽 (Preview)」。在彈出視窗輸入測試網址並連線後，回到 Tag Assistant 畫面。<br/><br/>
         點擊左側時間軸最上方的「Container Loaded」事件，看右邊的 <strong>Tags Fired</strong> 區塊，如果出現了「GA4 - 設定 - 全站瀏覽」，恭喜你，設定成功了！
-      </p></section></section><p>有了這個地基，下一節我們將化身為「網頁外科醫生」，學習如何拆解網頁上的按鈕結構，準備進行精準的點擊追蹤。</p></main>
+      
+</p></section><p>有了這個地基，下一節我們將化身為「網頁外科醫生」，學習如何拆解網頁上的按鈕結構，準備進行精準的點擊追蹤。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../index.html">← 課程總目錄</a><a class="primary" href="../part2/CH2-2.html">下一節：脫離工程師的必殺技：看懂網頁骨架與 CSS 選擇器 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="progressFill"></div></div>

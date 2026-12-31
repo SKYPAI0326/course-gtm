@@ -607,9 +607,11 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '{{FB_PIXEL_ID}}');
 fbq('track', 'PageView');
-&lt;/script&gt;</pre><p>觸發條件：<strong>All Pages</strong>。把 Pixel ID 抽成 GTM 常數變數 {{FB_PIXEL_ID}}，之後其他事件 Tag 都引用同一個變數，換客戶時只改一處。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>
+&lt;/script&gt;</pre><p>觸發條件：<strong>All Pages</strong>。把 Pixel ID 抽成 GTM 常數變數 {{FB_PIXEL_ID}}，之後其他事件 Tag 都引用同一個變數，換客戶時只改一處。</p><section data-kind="重點"><p>💡
+
         驗證：裝 Chrome 擴充「<strong>Meta Pixel Helper</strong>」，進你的網站，點擴充圖示應該看到綠色勾勾 + PageView 事件。沒看到？先檢查 GTM Preview 裡 Tag 有沒有開槍，再檢查 Pixel ID 有沒有填錯。
-      </p></section></section><p data-kind="眉標">(03)</p><h2>9 個<em>標準事件</em>對應表</h2><p>Meta 有預定義的「標準事件」清單，照著用，演算法才有辦法優化。自訂名稱（Custom Event）演算法學得慢。對應漏斗如下：</p><table>
+      
+</p></section><p data-kind="眉標">(03)</p><h2>9 個<em>標準事件</em>對應表</h2><p>Meta 有預定義的「標準事件」清單，照著用，演算法才有辦法優化。自訂名稱（Custom Event）演算法學得慢。對應漏斗如下：</p><table>
 <thead>
 <tr><th>漏斗</th><th>Meta 事件</th><th>什麼時候開槍</th><th>關鍵參數</th></tr>
 </thead>
@@ -638,8 +640,11 @@ fbq('track', 'Purchase', {
   content_ids: {{DLV - content_ids}},
   content_type: 'product'
 });
-&lt;/script&gt;</pre><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>常見錯誤：</strong>value 一定要是數字不能是字串，currency 用 ISO 4217 三碼（TWD / USD / JPY），content_ids 一定要是陣列即使只有一個。錯一個 Meta 都會拒絕這筆轉換。
-      </p></section></section></main>
+&lt;/script&gt;</pre><section data-kind="重點"><p>⚠
+
+<strong>常見錯誤：</strong>value 一定要是數字不能是字串，currency 用 ISO 4217 三碼（TWD / USD / JPY），content_ids 一定要是陣列即使只有一個。錯一個 Meta 都會拒絕這筆轉換。
+      
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../index.html">← 課程總目錄</a><a class="primary" href="../part5/CH5-2.html">下一節：Meta CAPI：把 漏掉的轉換 從伺服器補回來 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="pf"></div></div>
