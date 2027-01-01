@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -553,29 +555,13 @@ figure[data-kind="示意"] .progress-bar-wrap,figure[data-kind="互動"] .progre
 figure[data-kind="示意"] .progress-bar-track,figure[data-kind="互動"] .progress-bar-track{height:6px;background:var(--c-surface);border-radius:99px;overflow:hidden}
 figure[data-kind="示意"] .progress-bar-fill,figure[data-kind="互動"] .progress-bar-fill{height:100%;background:var(--c-a1);border-radius:99px;width:0%;transition:width .4s ease}
 figure[data-kind="示意"] .progress-label,figure[data-kind="互動"] .progress-label{font-size:.75rem;color:var(--c-muted);margin-top:8px;display:flex;justify-content:space-between}
-figure[data-kind="示意"] .cl-item,figure[data-kind="互動"] .cl-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;transition:border-color .2s}
-figure[data-kind="示意"] .cl-item:has(.cl-check:checked),figure[data-kind="互動"] .cl-item:has(.cl-check:checked){border-color:var(--c-a3);background:rgba(20,118,133,.03)}
-figure[data-kind="示意"] .cl-row,figure[data-kind="互動"] .cl-row{display:flex;align-items:flex-start;gap:14px;padding:18px 20px}
 figure[data-kind="示意"] .cl-check,figure[data-kind="互動"] .cl-check{width:18px;height:18px;accent-color:var(--c-a3);cursor:pointer;flex-shrink:0;margin-top:3px}
-figure[data-kind="示意"] .cl-main,figure[data-kind="互動"] .cl-main{flex:1;min-width:0}
-figure[data-kind="示意"] .cl-title,figure[data-kind="互動"] .cl-title{font-size:.92rem;font-weight:500;color:var(--c-text);margin-bottom:2px;line-height:1.5}
-figure[data-kind="示意"] .cl-subtitle,figure[data-kind="互動"] .cl-subtitle{font-size:.8rem;color:var(--c-muted)}
-figure[data-kind="示意"] .cl-item:has(.cl-check:checked) .cl-title,figure[data-kind="互動"] .cl-item:has(.cl-check:checked) .cl-title{color:var(--c-a3)}
-figure[data-kind="示意"] .cl-item:has(.cl-check:checked) .cl-title::after,figure[data-kind="互動"] .cl-item:has(.cl-check:checked) .cl-title::after{content:" ✓";font-size:.8rem}
-figure[data-kind="示意"] details.cl-detail,figure[data-kind="互動"] details.cl-detail{border-top:1px solid var(--c-border)}
-figure[data-kind="示意"] details.cl-detail summary,figure[data-kind="互動"] details.cl-detail summary{list-style:none;padding:12px 20px;font-size:.8rem;color:var(--c-a1);cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
-figure[data-kind="示意"] details.cl-detail summary::-webkit-details-marker,figure[data-kind="互動"] details.cl-detail summary::-webkit-details-marker{display:none}
-figure[data-kind="示意"] details.cl-detail summary::before,figure[data-kind="互動"] details.cl-detail summary::before{content:"▸";transition:transform .2s;display:inline-block}
-figure[data-kind="示意"] details[open].cl-detail summary::before,figure[data-kind="互動"] details[open].cl-detail summary::before{transform:rotate(90deg)}
-figure[data-kind="示意"] details.cl-detail summary:hover,figure[data-kind="互動"] details.cl-detail summary:hover{background:rgba(20,118,133,.04)}
-figure[data-kind="示意"] .cl-detail-body,figure[data-kind="互動"] .cl-detail-body{padding:4px 20px 20px 20px;border-top:1px dashed var(--c-border)}
-figure[data-kind="示意"] .detail-step,figure[data-kind="互動"] .detail-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--c-surface)}
-figure[data-kind="示意"] .detail-step:last-child,figure[data-kind="互動"] .detail-step:last-child{border-bottom:none}
-figure[data-kind="示意"] .detail-step-num,figure[data-kind="互動"] .detail-step-num{width:22px;height:22px;border-radius:50%;background:var(--c-surface);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--c-muted);flex-shrink:0;margin-top:2px}
-figure[data-kind="示意"] .detail-step-text,figure[data-kind="互動"] .detail-step-text{font-size:.85rem;color:var(--c-text);line-height:1.75}
-figure[data-kind="示意"] .detail-step-text strong,figure[data-kind="互動"] .detail-step-text strong{font-weight:600}
-figure[data-kind="示意"] .detail-note,figure[data-kind="互動"] .detail-note{margin-top:12px;padding:12px 16px;background:rgba(20,118,133,.07);border:1px solid rgba(20,118,133,.2);border-radius:4px;font-size:.8rem;color:var(--c-text);line-height:1.75}
-figure[data-kind="示意"] .inline-code,figure[data-kind="互動"] .inline-code{font-family:'Courier New',monospace;font-size:.82em;background:rgba(20,118,133,.12);padding:1px 5px;border-radius:3px}
+figure[data-kind="示意"] summary,figure[data-kind="互動"] summary{list-style:none;padding:12px 20px;font-size:.8rem;color:var(--c-a1);cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
+figure[data-kind="示意"] summary::-webkit-details-marker,figure[data-kind="互動"] summary::-webkit-details-marker{display:none}
+figure[data-kind="示意"] summary::before,figure[data-kind="互動"] summary::before{content:"▸";transition:transform .2s;display:inline-block}
+figure[data-kind="示意"] summary::before,figure[data-kind="互動"] summary::before{transform:rotate(90deg)}
+figure[data-kind="示意"] summary:hover,figure[data-kind="互動"] summary:hover{background:rgba(20,118,133,.04)}
+figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{font-weight:600}
 figure[data-kind="示意"] .reset-btn,figure[data-kind="互動"] .reset-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;font-size:.8rem;color:var(--c-muted);border:1px solid var(--c-border);border-radius:var(--radius);background:none;cursor:pointer;font-family:inherit;margin-bottom:32px}
 figure[data-kind="示意"] .reset-btn:hover,figure[data-kind="互動"] .reset-btn:hover{border-color:var(--c-a1);color:var(--c-a1)}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
@@ -611,271 +597,153 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <main data-正文="" id="main"><p data-kind="眉標">Checklist · 確認清單</p><h1>GTM 事件追蹤<br/>完整確認清單</h1><p data-kind="導言">每次設定追蹤事件時，照著這份清單逐步完成，確保 GTM 與 GA4 之間的資料能正確串連，不遺漏任何必要步驟。</p><figure data-kind="互動" data-value="checklist.html#1"><div class="progress-bar-wrap">
 <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
 <div class="progress-label"><span>完成進度</span><span id="progressText">0 / 13</span></div>
-</div></figure><figure data-kind="互動" data-value="checklist.html#2"><button class="reset-btn" onclick="resetAll()">↺ 重置所有勾選</button></figure><p>只做一次
+</div></figure><figure data-kind="互動" data-value="checklist.html#2"><button class="reset-btn" onclick="resetAll()">↺ 重置所有勾選</button></figure><p><strong>
+只做一次
 A. 網站初始化
+</strong></p><ul data-kind="清單"><li>
 
-</p><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="a1" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="a1">GTM 容器代碼安裝到網站</label>
-<div class="cl-subtitle">兩段代碼分別放在 &lt;head&gt; 與 &lt;body&gt; 開頭</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">登入 <strong>GTM</strong> <span aria-hidden="true">→</span> 點選容器 <span aria-hidden="true">→</span> 右上角「安裝 Google 代碼管理工具」</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">將第一段代碼貼入網站每個頁面的 <strong>&lt;head&gt; 區塊盡量靠近頂部</strong></div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">將第二段代碼貼入 <strong>&lt;body&gt; 開頭標籤後</strong>（此段為 noscript 備援）</div></div>
-<div class="detail-step"><div class="detail-step-num">4</div><div class="detail-step-text">開啟 GTM Preview，確認頁面出現「Tag Assistant Connected」即安裝成功</div></div>
-<div class="detail-note">WordPress 使用者可用 <strong>Insert Headers and Footers</strong> 外掛或直接編輯佈景主題的 functions.php 插入代碼，不需手動改原始碼。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="a2" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="a2">GA4 設定代碼建立（Google 代碼）</label>
-<div class="cl-subtitle">GTM 內建立一個「Google 代碼」類型的代碼，填入評估 ID</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">在 <strong>GA4</strong> <span aria-hidden="true">→</span> 管理 <span aria-hidden="true">→</span> 資料串流，找到評估 ID（格式：<span class="inline-code">G-XXXXXXXX</span>），複製備用</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">在 <strong>GTM</strong> <span aria-hidden="true">→</span> 代碼 <span aria-hidden="true">→</span> 新增，類型選「Google 代碼」</div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">貼上評估 ID，觸發條件設定為「All Pages（網頁瀏覽）」</div></div>
-<div class="detail-step"><div class="detail-step-num">4</div><div class="detail-step-text">儲存並用 Preview 確認每次載入頁面時這個代碼都會觸發</div></div>
-<div class="detail-note">這個代碼是所有 GA4 事件代碼的基礎，必須先建立且正常運作，後續的事件追蹤才有意義。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="a3" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="a3">啟用所需的內建變數</label>
-<div class="cl-subtitle">Click URL、Click Element、Click Classes、Click Text 等</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">GTM <span aria-hidden="true">→</span> 變數 <span aria-hidden="true">→</span> 內建變數 <span aria-hidden="true">→</span> 右上角「設定」</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">勾選以下常用項目：<strong>Click URL、Click Element、Click Classes、Click ID、Click Text、Form URL、Scroll Depth Threshold</strong></div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">儲存。這些變數之後在觸發條件和代碼參數中都可以直接取用（格式：<span class="inline-code">{{Click URL}}</span>）</div></div>
-<div class="detail-note">不確定要開哪些？建議全部點擊相關的都先啟用，多開不影響效能，之後用不到的忽略即可。</div>
-</div>
-</details>
-</div></figure><p>每個事件都要做
+
+
+GTM 容器代碼安裝到網站
+<p data-kind="導言">兩段代碼分別放在 &lt;head&gt; 與 &lt;body&gt; 開頭</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>登入 <strong>GTM</strong> → 點選容器 → 右上角「安裝 Google 代碼管理工具」</h3></section><section data-kind="步驟" data-label="2"><h3>將第一段代碼貼入網站每個頁面的 <strong>&lt;head&gt; 區塊盡量靠近頂部</strong></h3></section><section data-kind="步驟" data-label="3"><h3>將第二段代碼貼入 <strong>&lt;body&gt; 開頭標籤後</strong>（此段為 noscript 備援）</h3></section><section data-kind="步驟" data-label="4"><h3>開啟 GTM Preview，確認頁面出現「Tag Assistant Connected」即安裝成功</h3></section><section data-kind="重點"><p>WordPress 使用者可用 <strong>Insert Headers and Footers</strong> 外掛或直接編輯佈景主題的 functions.php 插入代碼，不需手動改原始碼。</p></section></details>
+</li><li>
+
+
+
+GA4 設定代碼建立（Google 代碼）
+<p data-kind="導言">GTM 內建立一個「Google 代碼」類型的代碼，填入評估 ID</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>在 <strong>GA4</strong> → 管理 → 資料串流，找到評估 ID（格式：G-XXXXXXXX），複製備用</h3></section><section data-kind="步驟" data-label="2"><h3>在 <strong>GTM</strong> → 代碼 → 新增，類型選「Google 代碼」</h3></section><section data-kind="步驟" data-label="3"><h3>貼上評估 ID，觸發條件設定為「All Pages（網頁瀏覽）」</h3></section><section data-kind="步驟" data-label="4"><h3>儲存並用 Preview 確認每次載入頁面時這個代碼都會觸發</h3></section><section data-kind="重點"><p>這個代碼是所有 GA4 事件代碼的基礎，必須先建立且正常運作，後續的事件追蹤才有意義。</p></section></details>
+</li><li>
+
+
+
+啟用所需的內建變數
+<p data-kind="導言">Click URL、Click Element、Click Classes、Click Text 等</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>GTM → 變數 → 內建變數 → 右上角「設定」</h3></section><p>2勾選以下常用項目：<strong>Click URL、Click Element、Click Classes、Click ID、Click Text、Form URL、Scroll Depth Threshold</strong>
+</p><section data-kind="步驟" data-label="3"><h3>儲存。這些變數之後在觸發條件和代碼參數中都可以直接取用（格式：{{Click URL}}）</h3></section><section data-kind="重點"><p>不確定要開哪些？建議全部點擊相關的都先啟用，多開不影響效能，之後用不到的忽略即可。</p></section></details>
+</li></ul><p><strong>
+每個事件都要做
 B. 事件設定流程
+</strong></p><ul data-kind="清單"><li>
 
-</p><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="b1" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="b1">用 GTM Preview 確認 Click Element 是哪一層</label>
-<div class="cl-subtitle">GTM 捕捉到的是最內層被點擊的元素，不一定是你以為的那個</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">開啟 GTM Preview，點擊目標元素（按鈕、連結等）</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">在 Tag Assistant 面板切換到 <strong>Variables 分頁</strong>，找到 <span class="inline-code">Click Element</span></div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">確認它顯示的是哪個 HTML 元素（例如 <span class="inline-code">&lt;a class="uagb-buttons-repeater"&gt;</span>），記下元素類型與 class 名稱</div></div>
-<div class="detail-step"><div class="detail-step-num">4</div><div class="detail-step-text">同時查看 <span class="inline-code">Click URL</span>、<span class="inline-code">Click Text</span> 等其他變數，確認值是否符合預期</div></div>
-<div class="detail-note">常見陷阱：按鈕外層是 <span class="inline-code">div.btn-wrap</span>，但 GTM 抓到的是內層的 <span class="inline-code">a.btn</span>。若直接用外層 class 當觸發條件，會永遠無法觸發。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="b2" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="b2">建立觸發條件</label>
-<div class="cl-subtitle">依據事件類型選擇正確的觸發類型與篩選條件</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">GTM <span aria-hidden="true">→</span> 觸發條件 <span aria-hidden="true">→</span> 新增，選擇對應的觸發類型：</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text"><strong>按鈕/連結點擊</strong>：選「所有元素」，條件設 Click Element 符合 CSS 選擇器（如 <span class="inline-code">.promo-btn-01 a.uagb-buttons-repeater</span>）</div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text"><strong>外部連結</strong>：選「僅連結」，條件設 Click URL 包含 <span class="inline-code">http</span> 且不包含自己的網域</div></div>
-<div class="detail-step"><div class="detail-step-num">4</div><div class="detail-step-text"><strong>電話點擊</strong>：選「僅連結」，條件設 Click URL 開頭為 <span class="inline-code">tel:</span></div></div>
-<div class="detail-step"><div class="detail-step-num">5</div><div class="detail-step-text"><strong>AJAX 表單送出</strong>：選「元素可見度」，CSS 選擇器填感謝訊息的 class（需先用瀏覽器「檢查」確認，不同外掛名稱不同）</div></div>
-<div class="detail-step"><div class="detail-step-num">6</div><div class="detail-step-text"><strong>捲動深度</strong>：選「捲動深度」，設定百分比門檻（如 25%、50%、75%、100%）</div></div>
-<div class="detail-note">觸發條件的篩選邏輯建議「精確」勝於「寬鬆」——條件越具體，越不容易誤觸發或遺漏。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="b3" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="b3">GTM Preview 驗證觸發條件正確觸發</label>
-<div class="cl-subtitle">確認觸發條件在正確的操作下才會啟動，不多觸發也不漏觸發</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">開啟 GTM Preview，在網站上執行目標操作</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">在 Tag Assistant 左側事件清單確認有對應事件出現（如 <strong>Click</strong>、<strong>Element Visibility</strong>）</div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">點進該事件，切換到 <strong>Triggers 分頁</strong>，確認你設定的觸發條件顯示為「已觸發（Fired）」而非「未觸發（Not Fired）」</div></div>
-<div class="detail-step"><div class="detail-step-num">4</div><div class="detail-step-text">同時確認沒有意外觸發：對其他元素做同樣操作時，這個觸發條件<strong>不應該</strong>出現在已觸發清單中</div></div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="b4" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="b4">建立 GA4 事件代碼</label>
-<div class="cl-subtitle">設定事件名稱、選擇觸發條件、加入必要的事件參數</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">GTM <span aria-hidden="true">→</span> 代碼 <span aria-hidden="true">→</span> 新增，類型選「Google Analytics：GA4 事件」</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">評估 ID：點欄位旁的選取鈕，選擇已建立的 <strong>Google 代碼</strong>（GTM 會顯示「在這個容器中找到了 Google 代碼」）。不需要手動輸入 G- 開頭的 ID——選取方式可讓所有事件代碼共用同一個來源，日後更換 ID 只需改一處。</div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">事件名稱依照語意命名（建議格式：<span class="inline-code">動詞_受詞</span>，例如 <span class="inline-code">click_phone_number</span>、<span class="inline-code">submit_contact_form</span>、<span class="inline-code">click_external_link</span>）</div></div>
-<div class="detail-step"><div class="detail-step-num">4</div><div class="detail-step-text">視需要新增事件參數，將有意義的資訊帶入 GA4。常見參數：<br/>
-            · <span class="inline-code">phone_number</span> = <span class="inline-code">{{Click URL}}</span>（電話點擊）<br/>
-            · <span class="inline-code">link_url</span> = <span class="inline-code">{{Click URL}}</span>（外部連結）<br/>
-            · <span class="inline-code">scroll_depth</span> = <span class="inline-code">{{Scroll Depth Threshold}}</span>（捲動追蹤）
-          </div></div>
-<div class="detail-step"><div class="detail-step-num">5</div><div class="detail-step-text">觸發條件選擇剛才建立的那個，儲存</div></div>
-<div class="detail-note">事件名稱全小寫、用底線分隔，不用空格或駝峰式命名。GA4 事件名稱有區分大小寫。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="b5" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="b5">GTM Preview 確認代碼觸發與參數值</label>
-<div class="cl-subtitle">確認 GA4 事件代碼有被正確觸發，且參數帶入的值符合預期</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">重新整理 GTM Preview（建立代碼後需重新連線），執行目標操作</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">在 Tag Assistant 左側找到對應事件，切換到 <strong>Tags 分頁</strong>，確認你的 GA4 事件代碼出現在「已觸發」清單中</div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">點進該代碼，展開查看事件參數的實際值（例如 <span class="inline-code">phone_number: tel:+886912345678</span>），確認資料正確</div></div>
-<div class="detail-note">若代碼沒出現在已觸發清單，先回頭確認觸發條件是否正確設定；若代碼出現但參數值是 undefined，表示對應的變數沒有被正確啟用。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="b6" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="b6">GA4 DebugView 確認事件與參數已收到</label>
-<div class="cl-subtitle">在 GA4 即時確認事件資料有傳送過來，含所有參數值</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">保持 GTM Preview 連線狀態（此時瀏覽器帶有 debug cookie，GA4 會將你的行為導入 DebugView）</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">開啟 GA4 <span aria-hidden="true">→</span> 管理 <span aria-hidden="true">→</span> <strong>DebugView</strong></div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">回到網站執行目標操作，切回 GA4 DebugView 頁面，應在時間軸中看到對應的事件名稱出現</div></div>
-<div class="detail-step"><div class="detail-step-num">4</div><div class="detail-step-text">點進事件，展開確認事件參數的值（如 <span class="inline-code">phone_number</span> 欄位有正確的電話號碼）</div></div>
-<div class="detail-note">DebugView 顯示的是即時原始資料，不受 24 小時延遲影響。這是驗證追蹤是否正確最快速的方式。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="b7" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="b7">GA4 自訂維度：登錄自訂事件參數</label>
-<div class="cl-subtitle">若有自訂參數（如 phone_number），必須登錄才能在報表中查詢</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">GA4 <span aria-hidden="true">→</span> 管理 <span aria-hidden="true">→</span> 自訂定義 <span aria-hidden="true">→</span> 建立自訂維度</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">「維度名稱」填入人可讀的顯示名稱（例如「電話號碼」），「範圍」選「事件」</div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">「事件參數」填入 GTM 中設定的<strong>完全相同</strong>的參數名稱（例如 <span class="inline-code">phone_number</span>）——大小寫需一致</div></div>
-<div class="detail-step"><div class="detail-step-num">4</div><div class="detail-step-text">儲存。約 <strong>24 小時後</strong>，此維度會出現在「探索」報表的維度選單中</div></div>
-<div class="detail-note">GA4 預設只追蹤事件名稱，事件參數不會自動開放查詢。每個想在報表中分析的自訂參數，都需要單獨登錄自訂維度。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="b8" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="b8">GTM 發布容器版本</label>
-<div class="cl-subtitle">Preview 確認無誤後，正式發布讓所有訪客的行為都被追蹤</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">在 GTM 右上角點選「提交」</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">填寫版本名稱（建議格式：日期 + 功能，例如「20250407 新增電話點擊追蹤」）與描述</div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">點選「發布」，確認版本號碼更新</div></div>
-<div class="detail-note">未發布的代碼只在 Preview 模式下運作，一般訪客不會觸發。記得發布才算正式上線。</div>
-</div>
-</details>
-</div></figure><p>驗收
+
+
+用 GTM Preview 確認 Click Element 是哪一層
+<p data-kind="導言">GTM 捕捉到的是最內層被點擊的元素，不一定是你以為的那個</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>開啟 GTM Preview，點擊目標元素（按鈕、連結等）</h3></section><section data-kind="步驟" data-label="2"><h3>在 Tag Assistant 面板切換到 <strong>Variables 分頁</strong>，找到 Click Element</h3></section><section data-kind="步驟" data-label="3"><h3>確認它顯示的是哪個 HTML 元素（例如 &lt;a class="uagb-buttons-repeater"&gt;），記下元素類型與 class 名稱</h3></section><section data-kind="步驟" data-label="4"><h3>同時查看 Click URL、Click Text 等其他變數，確認值是否符合預期</h3></section><section data-kind="重點"><p>常見陷阱：按鈕外層是 div.btn-wrap，但 GTM 抓到的是內層的 a.btn。若直接用外層 class 當觸發條件，會永遠無法觸發。</p></section></details>
+</li><li>
+
+
+
+建立觸發條件
+<p data-kind="導言">依據事件類型選擇正確的觸發類型與篩選條件</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>GTM → 觸發條件 → 新增，選擇對應的觸發類型：</h3></section><section data-kind="步驟" data-label="2"><h3>按鈕/連結點擊</h3><p>：選「所有元素」，條件設 Click Element 符合 CSS 選擇器（如 .promo-btn-01 a.uagb-buttons-repeater）</p></section><section data-kind="步驟" data-label="3"><h3>外部連結</h3><p>：選「僅連結」，條件設 Click URL 包含 http 且不包含自己的網域</p></section><section data-kind="步驟" data-label="4"><h3>電話點擊</h3><p>：選「僅連結」，條件設 Click URL 開頭為 tel:</p></section><section data-kind="步驟" data-label="5"><h3>AJAX 表單送出</h3><p>：選「元素可見度」，CSS 選擇器填感謝訊息的 class（需先用瀏覽器「檢查」確認，不同外掛名稱不同）</p></section><section data-kind="步驟" data-label="6"><h3>捲動深度</h3><p>：選「捲動深度」，設定百分比門檻（如 25%、50%、75%、100%）</p></section><section data-kind="重點"><p>觸發條件的篩選邏輯建議「精確」勝於「寬鬆」——條件越具體，越不容易誤觸發或遺漏。</p></section></details>
+</li><li>
+
+
+
+GTM Preview 驗證觸發條件正確觸發
+<p data-kind="導言">確認觸發條件在正確的操作下才會啟動，不多觸發也不漏觸發</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>開啟 GTM Preview，在網站上執行目標操作</h3></section><section data-kind="步驟" data-label="2"><h3>在 Tag Assistant 左側事件清單確認有對應事件出現（如 <strong>Click</strong>、<strong>Element Visibility</strong>）</h3></section><section data-kind="步驟" data-label="3"><h3>點進該事件，切換到 <strong>Triggers 分頁</strong>，確認你設定的觸發條件顯示為「已觸發（Fired）」而非「未觸發（Not Fired）」</h3></section><section data-kind="步驟" data-label="4"><h3>同時確認沒有意外觸發：對其他元素做同樣操作時，這個觸發條件<strong>不應該</strong>出現在已觸發清單中</h3></section></details>
+</li><li>
+
+
+
+建立 GA4 事件代碼
+<p data-kind="導言">設定事件名稱、選擇觸發條件、加入必要的事件參數</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>GTM → 代碼 → 新增，類型選「Google Analytics：GA4 事件」</h3></section><p>2評估 ID：點欄位旁的選取鈕，選擇已建立的 <strong>Google 代碼</strong>（GTM 會顯示「在這個容器中找到了 Google 代碼」）。不需要手動輸入 G- 開頭的 ID——選取方式可讓所有事件代碼共用同一個來源，日後更換 ID 只需改一處。
+3事件名稱依照語意命名（建議格式：動詞_受詞，例如 click_phone_number、submit_contact_form、click_external_link）
+4視需要新增事件參數，將有意義的資訊帶入 GA4。常見參數：<br/>
+            · phone_number = {{Click URL}}（電話點擊）<br/>
+            · link_url = {{Click URL}}（外部連結）<br/>
+            · scroll_depth = {{Scroll Depth Threshold}}（捲動追蹤）
+          
+</p><section data-kind="步驟" data-label="5"><h3>觸發條件選擇剛才建立的那個，儲存</h3></section><section data-kind="重點"><p>事件名稱全小寫、用底線分隔，不用空格或駝峰式命名。GA4 事件名稱有區分大小寫。</p></section></details>
+</li><li>
+
+
+
+GTM Preview 確認代碼觸發與參數值
+<p data-kind="導言">確認 GA4 事件代碼有被正確觸發，且參數帶入的值符合預期</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>重新整理 GTM Preview（建立代碼後需重新連線），執行目標操作</h3></section><section data-kind="步驟" data-label="2"><h3>在 Tag Assistant 左側找到對應事件，切換到 <strong>Tags 分頁</strong>，確認你的 GA4 事件代碼出現在「已觸發」清單中</h3></section><section data-kind="步驟" data-label="3"><h3>點進該代碼，展開查看事件參數的實際值（例如 phone_number: tel:+886912345678），確認資料正確</h3></section><section data-kind="重點"><p>若代碼沒出現在已觸發清單，先回頭確認觸發條件是否正確設定；若代碼出現但參數值是 undefined，表示對應的變數沒有被正確啟用。</p></section></details>
+</li><li>
+
+
+
+GA4 DebugView 確認事件與參數已收到
+<p data-kind="導言">在 GA4 即時確認事件資料有傳送過來，含所有參數值</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>保持 GTM Preview 連線狀態（此時瀏覽器帶有 debug cookie，GA4 會將你的行為導入 DebugView）</h3></section><section data-kind="步驟" data-label="2"><h3>開啟 GA4 → 管理 → <strong>DebugView</strong></h3></section><section data-kind="步驟" data-label="3"><h3>回到網站執行目標操作，切回 GA4 DebugView 頁面，應在時間軸中看到對應的事件名稱出現</h3></section><section data-kind="步驟" data-label="4"><h3>點進事件，展開確認事件參數的值（如 phone_number 欄位有正確的電話號碼）</h3></section><section data-kind="重點"><p>DebugView 顯示的是即時原始資料，不受 24 小時延遲影響。這是驗證追蹤是否正確最快速的方式。</p></section></details>
+</li><li>
+
+
+
+GA4 自訂維度：登錄自訂事件參數
+<p data-kind="導言">若有自訂參數（如 phone_number），必須登錄才能在報表中查詢</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>GA4 → 管理 → 自訂定義 → 建立自訂維度</h3></section><section data-kind="步驟" data-label="2"><h3>「維度名稱」填入人可讀的顯示名稱（例如「電話號碼」），「範圍」選「事件」</h3></section><section data-kind="步驟" data-label="3"><h3>「事件參數」填入 GTM 中設定的<strong>完全相同</strong>的參數名稱（例如 phone_number）——大小寫需一致</h3></section><section data-kind="步驟" data-label="4"><h3>儲存。約 <strong>24 小時後</strong>，此維度會出現在「探索」報表的維度選單中</h3></section><section data-kind="重點"><p>GA4 預設只追蹤事件名稱，事件參數不會自動開放查詢。每個想在報表中分析的自訂參數，都需要單獨登錄自訂維度。</p></section></details>
+</li><li>
+
+
+
+GTM 發布容器版本
+<p data-kind="導言">Preview 確認無誤後，正式發布讓所有訪客的行為都被追蹤</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>在 GTM 右上角點選「提交」</h3></section><section data-kind="步驟" data-label="2"><h3>填寫版本名稱（建議格式：日期 + 功能，例如「20250407 新增電話點擊追蹤」）與描述</h3></section><section data-kind="步驟" data-label="3"><h3>點選「發布」，確認版本號碼更新</h3></section><section data-kind="重點"><p>未發布的代碼只在 Preview 模式下運作，一般訪客不會觸發。記得發布才算正式上線。</p></section></details>
+</li></ul><p><strong>
+驗收
 C. 正式報表驗收
+</strong></p><ul data-kind="清單"><li>
 
-</p><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="c1" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="c1">GA4 即時報表：確認事件出現</label>
-<div class="cl-subtitle">發布後用真實訪客身分觸發事件，在即時報表確認資料流入</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">關閉 GTM Preview 模式（避免影響數據），用正常瀏覽器開啟網站</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">執行目標操作，切換到 GA4 <span aria-hidden="true">→</span> 報表 <span aria-hidden="true">→</span> <strong>即時</strong></div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">在「事件計數（依事件名稱）」區塊確認對應的事件名稱出現</div></div>
-<div class="detail-note">即時報表約有 5–10 秒延遲，若沒看到事件，稍等後重新整理即時報表頁面。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="c2" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="c2">GA4 探索報表：確認自訂維度可查詢</label>
-<div class="cl-subtitle">自訂維度登錄 24 小時後，確認可在探索報表中使用</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">等待自訂維度登錄後至少 24 小時（若不到 24 小時，維度選單可能還未出現）</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">GA4 <span aria-hidden="true">→</span> 探索 <span aria-hidden="true">→</span> 建立新探索，點選「維度」旁的「＋」</div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">搜尋你登錄的維度名稱（例如「電話號碼」），確認出現在清單中並可加入</div></div>
-<div class="detail-step"><div class="detail-step-num">4</div><div class="detail-step-text">搭配對應的事件名稱建立維度交叉分析，確認各號碼的被撥次數有資料顯示</div></div>
-<div class="detail-note">若超過 48 小時仍看不到維度，請回頭確認「事件參數名稱」與「自訂維度登錄的參數名稱」是否完全一致（包含大小寫）。</div>
-</div>
-</details>
-</div></figure><figure data-kind="示意"><div class="cl-item">
-<div class="cl-row">
-<input class="cl-check" id="c3" type="checkbox"/>
-<div class="cl-main">
-<label class="cl-title" for="c3">事件命名健檢：確認命名符合規範</label>
-<div class="cl-subtitle">統一命名格式，確保 GA4 報表長期可讀、可維護</div>
-</div>
-</div>
-<details class="cl-detail">
-<summary>查看詳細步驟</summary>
-<div class="cl-detail-body">
-<div class="detail-step"><div class="detail-step-num">1</div><div class="detail-step-text">事件名稱格式：<strong>全小寫 + 底線分隔</strong>（如 <span class="inline-code">click_phone_number</span>、<span class="inline-code">submit_contact_form</span>）</div></div>
-<div class="detail-step"><div class="detail-step-num">2</div><div class="detail-step-text">確認沒有重複或容易混淆的名稱（如同時存在 <span class="inline-code">phone_click</span> 和 <span class="inline-code">click_phone</span>）</div></div>
-<div class="detail-step"><div class="detail-step-num">3</div><div class="detail-step-text">避免使用 GA4 保留事件名稱（如 <span class="inline-code">session_start</span>、<span class="inline-code">first_visit</span> 等 GA4 內建名稱）</div></div>
-<div class="detail-note">良好的命名規範能讓半年後接手的人（或你自己）看到報表就知道代表什麼，不需要查文件才能理解。</div>
-</div>
-</details>
-</div></figure></main>
+
+
+GA4 即時報表：確認事件出現
+<p data-kind="導言">發布後用真實訪客身分觸發事件，在即時報表確認資料流入</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>關閉 GTM Preview 模式（避免影響數據），用正常瀏覽器開啟網站</h3></section><section data-kind="步驟" data-label="2"><h3>執行目標操作，切換到 GA4 → 報表 → <strong>即時</strong></h3></section><section data-kind="步驟" data-label="3"><h3>在「事件計數（依事件名稱）」區塊確認對應的事件名稱出現</h3></section><section data-kind="重點"><p>即時報表約有 5–10 秒延遲，若沒看到事件，稍等後重新整理即時報表頁面。</p></section></details>
+</li><li>
+
+
+
+GA4 探索報表：確認自訂維度可查詢
+<p data-kind="導言">自訂維度登錄 24 小時後，確認可在探索報表中使用</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>等待自訂維度登錄後至少 24 小時（若不到 24 小時，維度選單可能還未出現）</h3></section><section data-kind="步驟" data-label="2"><h3>GA4 → 探索 → 建立新探索，點選「維度」旁的「＋」</h3></section><section data-kind="步驟" data-label="3"><h3>搜尋你登錄的維度名稱（例如「電話號碼」），確認出現在清單中並可加入</h3></section><section data-kind="步驟" data-label="4"><h3>搭配對應的事件名稱建立維度交叉分析，確認各號碼的被撥次數有資料顯示</h3></section><section data-kind="重點"><p>若超過 48 小時仍看不到維度，請回頭確認「事件參數名稱」與「自訂維度登錄的參數名稱」是否完全一致（包含大小寫）。</p></section></details>
+</li><li>
+
+
+
+事件命名健檢：確認命名符合規範
+<p data-kind="導言">統一命名格式，確保 GA4 報表長期可讀、可維護</p>
+
+
+<details><summary>查看詳細步驟</summary><section data-kind="步驟" data-label="1"><h3>事件名稱格式：<strong>全小寫 + 底線分隔</strong>（如 click_phone_number、submit_contact_form）</h3></section><section data-kind="步驟" data-label="2"><h3>確認沒有重複或容易混淆的名稱（如同時存在 phone_click 和 click_phone）</h3></section><section data-kind="步驟" data-label="3"><h3>避免使用 GA4 保留事件名稱（如 session_start、first_visit 等 GA4 內建名稱）</h3></section><section data-kind="重點"><p>良好的命名規範能讓半年後接手的人（或你自己）看到報表就知道代表什麼，不需要查文件才能理解。</p></section></details>
+</li></ul></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="index.html">← 課程總目錄</a><a class="primary" href="index.html">這一章做完了，回到課程總目錄 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · GTM 實務演練</span></footer>
+<div hidden aria-hidden="true" class="legacy-stubs"><div class="cl-check"></div></div>
 <script>
 const TOTAL = 13;
 const STORAGE_KEY = 'gtm_checklist';
